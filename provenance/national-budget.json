@@ -1,0 +1,35 @@
+{
+ "dataset": "national-budget",
+ "stage": "sandbox",
+ "chain": [
+  {
+   "step": "Published",
+   "who": "Department of Budget and Management (DBM)",
+   "official": true,
+   "what": "National Expenditure Program (2020-2026) and General Appropriations Act (2020-2025)"
+  },
+  {
+   "step": "Converted and republished",
+   "who": "BetterGov.ph",
+   "official": false,
+   "note": "volunteer civic-tech group, not a government body",
+   "url": "https://github.com/bettergovph/open-budget-data",
+   "commit": "db1b6c28b30b2000eeb6cc4203d58082f80fccde (8 Oct 2025)",
+   "licence": "CC0 1.0 (as stated in the repository)"
+  },
+  {
+   "step": "Saved",
+   "who": "BUILD lab",
+   "when": "29 Nov 2026",
+   "file": "open-budget-data_db1b6c28b30b2000eeb6cc4203d58082f80fccde.bundle",
+   "sha256": "f496a508da8fbafbcd200591a93dbf2cf7fd2f397446b5501f9a18b751957735",
+   "kept_in": "lab archive (not public)"
+  },
+  {
+   "step": "Processed",
+   "who": "BUILD lab",
+   "script": "scripts/prepare_budget.py",
+   "note": "grand-total and empty heading rows dropped; codes decoded; output checksums reproducible"
+  }
+ ]
+}

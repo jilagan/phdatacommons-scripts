@@ -1,0 +1,46 @@
+{
+ "dataset": "dpwh-flood-control",
+ "stage": "sandbox",
+ "chain": [
+  {
+   "step": "Published",
+   "who": "Department of Public Works and Highways (DPWH)",
+   "official": true,
+   "what": "Flood-control project records"
+  },
+  {
+   "step": "Published",
+   "who": "Sumbong sa Pangulo site (sumbongsapangulo.ph)",
+   "url": "https://sumbongsapangulo.ph/",
+   "note": "flood-control project map launched in 2025; 9,855 project components"
+  },
+  {
+   "step": "Copied to GitHub",
+   "who": "rukku/sumbongsapangulo.ph-datasets",
+   "official": false,
+   "url": "https://github.com/rukku/sumbongsapangulo.ph-datasets",
+   "commit": "6bab47bc15961b9200fbcf7204ade378d3e80200 (2 Sep 2025)",
+   "file": "flood_control_projects.geojson",
+   "sha256": "f5ed09ef48b092e25ffddd59035be768355530107d2bdd94a73b0cfd65a91b9e",
+   "licence": "not stated",
+   "rows": 9855
+  },
+  {
+   "step": "Boundaries",
+   "who": "faeldon/philippines-json-maps, from OCHA COD-AB (NAMRIA and PSA)",
+   "official": false,
+   "url": "https://github.com/faeldon/philippines-json-maps/releases/tag/2023-4q",
+   "commit": "209763ab80e8a3def8446fad878a726749128942",
+   "licence": "CC BY-IGO (boundaries); MIT (maps)"
+  },
+  {
+   "step": "Processed",
+   "who": "BUILD lab",
+   "when": "15 Dec 2026",
+   "script": "scripts/prepare_flood_spp.py",
+   "rows_in": 9855,
+   "rows_out": 9855,
+   "note": "fresh pull from public copies; the 29 Nov 2026 full API snapshot will replace it"
+  }
+ ]
+}

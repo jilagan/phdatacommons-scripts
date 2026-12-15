@@ -1,0 +1,44 @@
+{
+ "dataset": "psic-2019",
+ "stage": "sandbox",
+ "chain": [
+  {
+   "step": "Published",
+   "who": "PSA",
+   "official": true,
+   "what": "2019 Philippine Standard Industrial Classification (PDF)"
+  },
+  {
+   "step": "Extracted",
+   "who": "BUILD lab",
+   "when": "7 March 2026",
+   "note": "script, plus Claude Haiku for 251 flagged entries",
+   "file": "psic_2019_extracted_llm_cleanup_haiku_resume.json",
+   "sha256": "42d843b609061fc09c7bb58d04bce8d963ae3a92a2a9b8c2c0a1b3412120d394",
+   "kept_in": "lab archive (not public)"
+  },
+  {
+   "step": "Extracted (second pass)",
+   "who": "BUILD lab",
+   "when": "Dec 2026",
+   "script": "psic_pass2.py",
+   "note": "checked against a second PDF reader"
+  },
+  {
+   "step": "Published in data package",
+   "who": "BUILD lab",
+   "when": "12 Dec 2026",
+   "url": "https://doi.org/10.5281/zenodo.25122958",
+   "licence": "CC BY 4.0",
+   "file": "case1_psic/psic_2019_pass2.csv",
+   "sha256": "5dc0f1495e9d2ce7f89398f36b77c8d5124dff74e006a2475e21aea16a35e155",
+   "rows": 2233
+  },
+  {
+   "step": "Processed",
+   "who": "BUILD lab",
+   "script": "scripts/prepare_package.py",
+   "note": "copied unchanged except column names"
+  }
+ ]
+}

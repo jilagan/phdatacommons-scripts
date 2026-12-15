@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.env
+*.sql.gz
+raw/
+data/
+site/
+__pycache__/

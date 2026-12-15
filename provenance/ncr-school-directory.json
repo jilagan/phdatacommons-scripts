@@ -1,0 +1,54 @@
+{
+ "dataset": "ncr-school-directory",
+ "stage": "sandbox",
+ "chain": [
+  {
+   "step": "Published",
+   "who": "Department of Education (DepEd)",
+   "official": true,
+   "what": "SY 2020-2021 Masterlist of Schools (PDF), DepEd NCR recognition list (web), eBEIS masterlist (web)"
+  },
+  {
+   "step": "Collected",
+   "who": "BUILD lab",
+   "when": "October 2025",
+   "note": "PDF parsed; web pages scraped with a browser script"
+  },
+  {
+   "step": "Geocoded",
+   "who": "OpenStreetMap Nominatim",
+   "official": false,
+   "note": "community map data"
+  },
+  {
+   "step": "Kept",
+   "file": "ncr_schools_merged.json",
+   "sha256": "f4e1024c128c9cd685ae7a2b7ff2f038dd748bae296caf7fe522e855d5cf016f",
+   "kept_in": "lab archive (not public)"
+  },
+  {
+   "step": "Merged (second pass)",
+   "who": "BUILD lab",
+   "when": "Dec 2026",
+   "script": "schools_pass2.py",
+   "rows_in": 3854,
+   "rows_out": 3071
+  },
+  {
+   "step": "Published in data package",
+   "who": "BUILD lab",
+   "when": "12 Dec 2026",
+   "url": "https://doi.org/10.5281/zenodo.25122958",
+   "licence": "CC BY 4.0",
+   "file": "case3_schools/ncr_schools_pass2.csv",
+   "sha256": "4a454fcd195cf23e026c1598e51ac12b38e16735d631192c3fe93b9cb9a7fcc0",
+   "rows": 3071
+  },
+  {
+   "step": "Processed",
+   "who": "BUILD lab",
+   "script": "scripts/prepare_package.py",
+   "note": "copied unchanged except column names"
+  }
+ ]
+}

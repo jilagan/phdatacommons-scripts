@@ -1,0 +1,65 @@
+{
+ "dataset": "barangay-crosswalk-2020-2023",
+ "stage": "sandbox",
+ "chain": [
+  {
+   "step": "Published",
+   "who": "PSA",
+   "official": true,
+   "what": "2020 census barangay codes (file above)"
+  },
+  {
+   "step": "Published",
+   "who": "PSA and NAMRIA",
+   "official": true,
+   "what": "Administrative boundaries of 6 Nov 2023"
+  },
+  {
+   "step": "Republished",
+   "who": "OCHA Philippines on HDX",
+   "official": false,
+   "url": "https://data.humdata.org/dataset/philippines-administrative-levels-0-to-3",
+   "licence": "Creative Commons Attribution for Intergovernmental Organisations",
+   "file": "phl_adm_psa_namria_20231106_GDB.gdb.zip",
+   "sha256": "acbdc031e155f67c96988bfa1e301ecc7fa26f6fb794171cea98baef88a8d423",
+   "kept_in": "lab archive (not public)"
+  },
+  {
+   "step": "Built",
+   "who": "BUILD lab",
+   "when": "February 2026",
+   "script": "generate_crosswalk.py (lab script, not released)"
+  },
+  {
+   "step": "Audited",
+   "who": "BUILD lab",
+   "when": "November 2026",
+   "file": "crosswalk_2020_to_2023_audited.csv",
+   "sha256": "678e49b0913c6ab0908d5737dc6ca5dc0b75127a7abb063bb2dc9738b3ee4dd5",
+   "kept_in": "lab archive (not public)"
+  },
+  {
+   "step": "Repaired",
+   "who": "BUILD lab",
+   "when": "12 Dec 2026",
+   "script": "rematch.py",
+   "note": "66 code matches with disagreeing names removed; 261 rematched by name in the same town"
+  },
+  {
+   "step": "Published in data package",
+   "who": "BUILD lab",
+   "when": "12 Dec 2026",
+   "url": "https://doi.org/10.5281/zenodo.25122958",
+   "licence": "CC BY 4.0",
+   "file": "case2_crosswalk/crosswalk_after_repair.csv",
+   "sha256": "470bf27bd12374d3cff3cfa10c07a45ff5adfab12c1bb1fe52e43f326e6213ea",
+   "rows": 42048
+  },
+  {
+   "step": "Processed",
+   "who": "BUILD lab",
+   "script": "scripts/prepare_package.py",
+   "note": "copied unchanged except column names"
+  }
+ ]
+}
