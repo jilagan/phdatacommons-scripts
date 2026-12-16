@@ -1,0 +1,4 @@
+# A merge into datasets/ adds a dataset at the sandbox stage, so it needs a maintainer's review.
+/datasets/ @jilagan
+/tools/ @jilagan
+/.github/ @jilagan

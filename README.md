@@ -30,6 +30,10 @@ Scripts that build the PH Data Commons catalog of Philippine public datasets, ru
 - NCR schools: the first-pass file (3,854 records) still holds school-head names, and the scraped DepEd web lists were not archived publicly.
 - Startup database: not released yet.
 
+## Contributing a dataset
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Each dataset lives in `datasets/<id>/` with a `dataset.json`, a `prepare.py` and a README. Pull requests are checked automatically (`tools/check_dataset.py`), and the report is posted as a comment.
+
 ## Licence
 
 Code: MIT. Data built by these scripts keeps the licence of its sources (see each provenance record).

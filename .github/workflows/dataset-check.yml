@@ -1,0 +1,44 @@
+# Runs on every pull request that touches datasets/. It builds each changed dataset with its own
+# prepare script and checks it. This job has a read-only token and no secrets, so contributed code
+# cannot change the repository. The report is posted by dataset-comment.yml.
+name: Dataset check
+on:
+  pull_request:
+    paths: ['datasets/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find changed datasets
+        id: changed
+        run: |
+          dirs=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- datasets/ | cut -d/ -f1-2 | sort -u | while read d; do [ -f "$d/dataset.json" ] && echo "$d"; done | tr '\n' ' ')
+          echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
+      - name: Check
+        id: check
+        continue-on-error: true
+        run: python3 -I tools/check_dataset.py report ${{ steps.changed.outputs.dirs }}
+      - name: Save report
+        if: always()
+        run: |
+          mkdir -p report
+          echo "${{ github.event.pull_request.number }}" > report/pr_number
+          echo "${{ steps.check.outcome }}" > report/outcome
+          cat report/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dataset-report
+          path: report/
+      - name: Fail when a check failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1

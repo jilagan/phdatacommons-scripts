@@ -1,0 +1,34 @@
+# Posts the dataset check report on the pull request. It runs after "Dataset check" finishes,
+# in the base repository's context, and never checks out or runs the contributed code.
+name: Dataset check comment
+on:
+  workflow_run:
+    workflows: ['Dataset check']
+    types: [completed]
+permissions:
+  pull-requests: write
+  actions: read
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dataset-report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: report
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const pr = parseInt(fs.readFileSync('report/pr_number', 'utf8').trim(), 10);
+            if (!Number.isInteger(pr)) return;
+            let body = fs.existsSync('report/report.md') ? fs.readFileSync('report/report.md', 'utf8') : 'The dataset check did not produce a report. See the run log.';
+            body = '<!-- dataset-check -->\n' + body.slice(0, 60000) + `\n\n[Run log](${context.payload.workflow_run.html_url})`;
+            const { owner, repo } = context.repo;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr, per_page: 100 });
+            const mine = comments.find(c => c.user.type === 'Bot' && c.body.startsWith('<!-- dataset-check -->'));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });

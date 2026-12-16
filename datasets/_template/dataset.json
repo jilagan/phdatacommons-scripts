@@ -1,0 +1,31 @@
+{
+  "id": "my-dataset",
+  "title": "Plain title of the dataset",
+  "publisher": "Agency or group that published the original data",
+  "official": true,
+  "intermediary": "",
+  "source_url": "https://example.gov.ph/path/to/the/original/file.xlsx",
+  "source_kind": "file",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved": "2026-12-17",
+  "contact": "GitHub handle of the person who maintains this entry",
+  "prepare": "prepare.py",
+  "output": "out.csv",
+  "keys": {
+    "place": { "column": "psgc", "kind": "psgc" },
+    "period": { "column": "year", "kind": "year" }
+  },
+  "columns": {
+    "psgc": "PSGC code of the place, with the PH prefix (for example PH1380300)",
+    "year": "Calendar year the value refers to",
+    "value": "What the number means, with its unit"
+  },
+  "checks": [
+    { "check": "not_null", "column": "value" },
+    { "check": "range", "column": "value", "min": 0 },
+    { "check": "unique", "columns": ["psgc", "year"] }
+  ],
+  "join_floor": 0.95,
+  "known_problems": []
+}
