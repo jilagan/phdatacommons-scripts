@@ -11,6 +11,7 @@ from pathlib import Path
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 WITH_DATA = '--with-data' in sys.argv
+STANDALONE = '--standalone' in sys.argv   # public static site: plain download links, row browser, search on the index
 DATA, SITE = map(Path, args[:2])
 SANDBOX = Path(args[2]) if len(args) > 2 else None   # sandbox data dir; sandbox pages are built only when given
 ROOT = Path(__file__).resolve().parent.parent
@@ -167,11 +168,11 @@ DATASETS = [
         'title': 'Philippine startup and investor database',
         'short': 'Startups, investors and support organizations, with funding rounds and news.',
         'status': 'prep', 'rows': None, 'coverage': 'Philippines and abroad',
-        'source': ('StartupPulse, the lab\'s live startup database, rebuilt from the old StartupPulse database', 'https://claude.ai/artifact/DpfJvT6oRUk5JAVA8xhC6d'),
+        'source': ('StartupPulse, the lab\'s live startup database, rebuilt from the old StartupPulse database', 'https://jobenilagan.com/startuppulse/' if STANDALONE else 'https://claude.ai/artifact/DpfJvT6oRUk5JAVA8xhC6d'),
         'facts': [('Organizations', '720'), ('People', '341'), ('Typed relationships', '577'), ('News articles', '2,357'), ('Records fixed after rating', '21 (12 Dec 2026)'), ('Counts as of', '12 Dec 2026, frozen copy')],
         'files': [],
         'about': ['The database lives in its own app, StartupPulse, linked above: directory, company and person pages, funding rounds, news, merge tool and change log. Students add and edit records there.',
-                  'The copy reported in the extraction-pipeline paper (Case 4) is kept frozen as the paper\'s record: https://claude.ai/artifact/FWNujUFF6eXd4S5xatJcHo. The counts on this page are from that frozen copy; the live app may differ.',
+                  ('The copy reported in the extraction-pipeline paper (Case 4) is kept frozen, unchanged, as the paper\'s record. ' if STANDALONE else 'The copy reported in the extraction-pipeline paper (Case 4) is kept frozen as the paper\'s record: https://claude.ai/artifact/FWNujUFF6eXd4S5xatJcHo. ') + 'The counts on this page are from that frozen copy; the live app may differ.',
                   'Duplicates have been merged, entity types fixed to one list of 15, and investment, founding, partnership and acquisition links stored separately. A download will be listed here once a cleaned export passes the release check.'],
         'problems': ['185 records hold only a name. 10 of 348 startups have a founding year.',
                      'Records that came from hard-coded VC portfolio lists are flagged unverified; some may carry the wrong country.',
@@ -184,6 +185,13 @@ if SANDBOX:
     import csv as _csv
     bs = json.load(open(SANDBOX / 'budget' / 'budget_stats.json'))
     bt = list(_csv.DictReader(open(SANDBOX / 'budget' / 'budget_totals.csv')))
+    BUDGET_FILES = []
+    if STANDALONE:
+        for f in sorted((SANDBOX / 'budget').glob('budget_*.csv*')):
+            if f.name.startswith('budget_stats'):
+                continue
+            shutil.copy(f, DATA / f.name)
+            BUDGET_FILES.append((f.name, 'CSV, gzipped' if f.suffix == '.gz' else 'CSV, totals by file'))
     def tr(v):
         return f'{float(v) / 1e9:,.3f}' if v not in ('', None) else ''
     gaa20 = next(t for t in bt if t['budget_type'] == 'GAA' and t['fiscal_year'] == '2020')
@@ -194,7 +202,7 @@ if SANDBOX:
         'status': 'sandbox', 'rows': sum(v.get('line item', 0) + v.get('no agency code', 0) for v in bs['files'].values()), 'coverage': 'National government',
         'source': ('Department of Budget and Management (DBM), National Expenditure Program and General Appropriations Act; files obtained through BetterGov.ph, which is not a government body', ''),
         'facts': [('Files', str(len(bt))), ('Years', 'NEP 2020-2026, GAA 2020-2025'), ('Amounts in', 'thousand pesos'), ('Saved', '29 Nov 2026')],
-        'files': [],
+        'files': BUDGET_FILES,
         'about': ['One table per budget document and year, with agency, region, fund and expense names decoded from their UACS codes. Amounts are in thousand pesos, as DBM publishes them.',
                   'Each source file carries a grand-total row and empty heading rows. We drop those, so the remaining rows add up to the budget total.'],
         'totals': bt,
@@ -267,7 +275,7 @@ if SANDBOX:
 
 # ---------------------------------------------------------------- rebuild from public sources
 # verdict: yes = every input is public and named with a version; partly = some step needs a lab-only file or script; no = not yet
-SCRIPTS_NOTE = 'The lab scripts named below are in the PH Data Commons repository, which is private for now. Scripts marked "Zenodo" are public in the paper\'s data package.'
+SCRIPTS_NOTE = 'The lab scripts named below are public at github.com/jilagan/phdatacommons-scripts (MIT). Scripts marked "Zenodo" are public in the paper\'s data package.'
 REBUILD = {
     'barangay-population-2020': {
         'verdict': 'yes',
@@ -326,9 +334,21 @@ REBUILD = {
     },
 }
 VERDICT = {'yes': ('Yes', 'st-review'), 'partly': ('Partly', 'st-draft'), 'no': ('Not yet', 'st-prep')}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+if SANDBOX:
+    import extra_datasets
+    extra_datasets.add(DATASETS, REBUILD, DATA, SANDBOX)
+import checks as _checks
+CHECKS = _checks.run(DATA, SANDBOX)
+AUDITED = {  # audits written up in the extraction-pipeline paper (doi:10.5281/zenodo.25122958) or its follow-up checks
+    'barangay-crosswalk-2020-2023': 'November 2026 spreadsheet audit and a second human rater (paper, Case 2)',
+    'ncr-school-directory': 'November 2026 audit of merge groups and a second human rater (paper, Case 3)',
+    'psic-2019': 'Script check of every entry against the PSA PDF with a second PDF reader, 12 Dec 2026 (paper, Case 1)',
+}
 
 
-STATUS = {'review': ('Ready for review', 'st-review'), 'draft': ('Draft, known errors', 'st-draft'), 'prep': ('In preparation', 'st-prep'), 'sandbox': ('Sandbox, not public', 'st-sandbox')}
+
+STATUS = {'review': ('Ready for review', 'st-review'), 'draft': ('Draft, known errors', 'st-draft'), 'prep': ('In preparation', 'st-prep'), 'sandbox': ('Sandbox' if STANDALONE else 'Sandbox, not public', 'st-sandbox'), 'linked': ('Linked source', 'st-linked')}
 
 
 def page(title, body, depth=0, extra_head=''):
@@ -358,7 +378,7 @@ def page(title, body, depth=0, extra_head=''):
 </main>
 <footer class="wrap foot">
   <p>PH Data Commons is run by BUILD, John Gokongwei School of Management, Ateneo de Manila University. Each dataset page lists its sources and known problems.</p>
-  <p class="draftnote">Private preview. Not yet released.{' Includes sandbox datasets.' if SANDBOX else ''}</p>
+  <p class="draftnote">{'Public preview. Every dataset is at the sandbox stage: under check, with its known problems listed. Build scripts: <a href="https://github.com/jilagan/phdatacommons-scripts">github.com/jilagan/phdatacommons-scripts</a>.' if STANDALONE else 'Private preview. Not yet released.' + (' Includes sandbox datasets.' if SANDBOX else '')}</p>
 </footer>
 </body>
 </html>
@@ -366,10 +386,18 @@ def page(title, body, depth=0, extra_head=''):
 
 
 # ---------------------------------------------------------------- index
+COVS = sorted({d['coverage'] for d in DATASETS})
+FILTERS = ('<form class="filters" id="filters" role="search" onsubmit="return false">'
+           '<label>Search <input type="search" id="fq" placeholder="barangay, budget, schools, PSA…" autocomplete="off"></label>'
+           '<label>Coverage <select id="fcov"><option value="">All</option>' + ''.join(f'<option>{e(c)}</option>' for c in COVS) + '</select></label>'
+           '<label>Rebuild from public sources <select id="frb"><option value="">Any</option><option value="yes">Yes</option><option value="partly">Partly</option><option value="no">Not yet</option></select></label>'
+           '<label class="chk"><input type="checkbox" id="fdl"> Has downloads</label>'
+           '<span id="fcount" role="status"></span></form>')
 rows = []
 for d in DATASETS:
     lab, cls = STATUS[d['status']]
-    rows.append(f'''<tr>
+    vk = REBUILD[d['slug']]['verdict']
+    rows.append(f'''<tr data-q="{e((d['title'] + ' ' + d['short'] + ' ' + d['coverage'] + ' ' + d['source'][0]).lower())}" data-cov="{e(d['coverage'])}" data-rb="{vk}" data-dl="{'1' if d['files'] else '0'}">
 <td class="t"><a href="d/{d['slug']}/index.html">{e(d['title'])}</a><span class="sub">{e(d['short'])}</span></td>
 <td class="num{'' if d['rows'] else ' none'}">{n(d['rows']) if d['rows'] else '&mdash;'}</td>
 <td>{e(d['coverage'])}</td>
@@ -381,7 +409,8 @@ body = f'''
   <h1>Philippine public data, with the problems written down.</h1>
   <p>Datasets the lab has collected or built from government sources. Every page says where the data came from, how it was made, and what is wrong with it that we know of.</p>
 </section>
-<table class="ledger">
+{FILTERS if STANDALONE else ''}
+<table class="ledger" id="cat">
 <thead><tr><th>Dataset</th><th class="num">Rows</th><th>Coverage</th><th>Status</th><th>Rebuild from public sources</th></tr></thead>
 <tbody>
 {''.join(rows)}
@@ -391,9 +420,12 @@ body = f'''
   <p><span class="st st-review">Ready for review</span> Checked against its sources. Problems are listed on the page.</p>
   <p><span class="st st-draft">Draft, known errors</span> Usable for codes and counts. Check text fields against the source.</p>
   <p><span class="st st-prep">In preparation</span> Not available yet.</p>
-  {'<p><span class="st st-sandbox">Sandbox, not public</span> New data under check. Shown only in this private preview.</p>' if SANDBOX else ''}
+  <p><span class="st st-linked">Linked source</span> Kept by its publisher. The page gives the licence, the credit line and how to get it.</p>
+  {('<p><span class="st st-sandbox">Sandbox</span> New data under check. Use with the known problems in mind.</p>' if STANDALONE else '<p><span class="st st-sandbox">Sandbox, not public</span> New data under check. Shown only in this private preview.</p>') if SANDBOX else ''}
 </section>
 '''
+if STANDALONE:
+    body += '<script src="filter.js"></script>'
 SITE.mkdir(parents=True, exist_ok=True)
 (SITE / 'index.html').write_text(page('PH Data Commons', body))
 
@@ -418,6 +450,13 @@ for d in DATASETS:
 <div class="main">''']
     for para in d['about']:
         parts.append(f'<p>{e(para)}</p>')
+    if d.get('licence') or d.get('attribution'):
+        parts.append('<h2 id="licence">Licence and attribution</h2><table class="plain"><tbody>'
+                     + (f'<tr><td>Licence</td><td>{e(d["licence"])}</td></tr>' if d.get('licence') else '')
+                     + (f'<tr><td>Credit line</td><td>{e(d["attribution"])}</td></tr>' if d.get('attribution') else '') + '</tbody></table>')
+    if d.get('access'):
+        parts.append('<h2 id="access">How to get it</h2><table class="plain"><thead><tr><th>Route</th><th>Access</th></tr></thead><tbody>'
+                     + ''.join(f'<tr><td><a href="{e(u)}">{e(a)}</a></td><td>{e(b)}</td></tr>' for a, b, u in d['access']) + '</tbody></table>')
     if d.get('map'):
         parts.append('''<figure class="mapfig">
 <div id="map" aria-label="Map of schools with a street-level location"></div>
@@ -468,11 +507,40 @@ for d in DATASETS:
         parts.append('<h2>Totals by file</h2><table class="plain"><thead><tr><th>File</th><th class="num">Rows add up to, ₱ trillion</th><th class="num">Grand-total row, ₱ trillion</th><th class="num">All source rows, ₱ trillion</th></tr></thead><tbody>'
                      + ''.join(f'<tr><td class="code">{t["budget_type"]} {t["fiscal_year"]}</td><td class="num">{tr(t["sum_of_rows_thousand_php"])}</td><td class="num">{tr(t["grand_total_thousand_php"]) or "none"}</td><td class="num">{tr(t["sum_of_all_source_rows_thousand_php"])}</td></tr>' for t in d['totals'])
                      + '</tbody></table>')
+    ck = CHECKS.get(d['slug'])
+    if ck and ck['flow']:
+        parts.append('<h2 id="flow">Record flow</h2><table class="plain"><tbody>'
+                     + ''.join(f'<tr><td>{e(a)}</td><td class="num">{b:,}</td><td>{e(c)}</td></tr>' for a, b, c in ck['flow']) + '</tbody></table>')
+    if ck and ck['checks']:
+        parts.append(f'<h2 id="checks">Checks run on this build</h2><p>{sum(1 for c in ck["checks"] if c[3])} of {len(ck["checks"])} pass. They run every time the site is built, on the files you download.</p>'
+                     '<table class="plain"><thead><tr><th>Rule</th><th>Expected</th><th>Found</th><th></th></tr></thead><tbody>'
+                     + ''.join(f'<tr><td>{e(r)}</td><td>{e(x)}</td><td>{e(a)}</td><td><span class="st {"st-review" if ok else "st-draft"}">{"Pass" if ok else "Fail"}</span></td></tr>' for r, x, a, ok in ck['checks'])
+                     + '</tbody></table>')
+    if d.get('kind') != 'linked' and d['status'] != 'prep':
+        pvx = ROOT / 'provenance' / f"{d['slug']}.json"
+        lic = bool(d.get('licence')) or (pvx.exists() and any(st.get('licence') for st in json.load(open(pvx)).get('chain', [])))
+        allpass = bool(ck) and all(c[3] for c in ck['checks'])
+        crit = [('Review', 'Provenance record names every step', pvx.exists() or bool(d.get('attribution'))),
+                ('Review', 'Licence or terms known', lic),
+                ('Review', 'Every row accounted for, and the build checks pass', bool(ck and ck['flow']) and allpass),
+                ('Review', 'Every column described', bool(d['columns'])),
+                ('Review', 'Known problems written down', bool(d['problems'])),
+                ('Core', 'Audit done and written up' + (f': {AUDITED[d["slug"]]}' if d['slug'] in AUDITED else ''), d['slug'] in AUDITED),
+                ('Core', 'Rerun on the saved raw source gives the same checksum', None),
+                ('Core', 'Figures checked against the official publisher where an intermediary was used', None)]
+        lab_ = {True: ('Met', 'st-review'), False: ('Not met', 'st-draft'), None: ('Not checked yet', 'st-prep')}
+        parts.append('<h2 id="stage">Stage criteria</h2><p>Every dataset here is at the sandbox stage. The criteria below say when it is ready to be considered for review or core; a person at BUILD decides each move, and passing does not move it.</p>'
+                     '<table class="plain"><thead><tr><th>Stage</th><th>Criterion</th><th></th></tr></thead><tbody>'
+                     + ''.join(f'<tr><td>{a}</td><td>{e(b)}</td><td><span class="st {lab_[c][1]}">{lab_[c][0]}</span></td></tr>' for a, b, c in crit) + '</tbody></table>')
     rb = REBUILD.get(d['slug'])
     if rb:
         vl, vc = VERDICT[rb['verdict']]
-        h = [f'<h2 id="rebuild">Rebuild from public sources</h2><p><span class="st {vc}">{vl}</span> {e(SCRIPTS_NOTE)}</p>']
-        h.append('<table class="plain"><thead><tr><th>Public input</th><th>Version and retrieval</th></tr></thead><tbody>'
+        if d.get('kind') == 'linked':
+            h = [f'<h2 id="rebuild">Public access</h2><p><span class="st {vc}">{vl}</span> Not hosted here. The publisher keeps the data; use the routes above.</p>']
+        else:
+            h = [f'<h2 id="rebuild">Rebuild from public sources</h2><p><span class="st {vc}">{vl}</span> {e(SCRIPTS_NOTE)} <a href="https://github.com/jilagan/phdatacommons-scripts">Open the scripts</a>.</p>']
+        if d.get('kind') != 'linked':
+          h.append('<table class="plain"><thead><tr><th>Public input</th><th>Version and retrieval</th></tr></thead><tbody>'
                  + ''.join(f'<tr><td><a href="{e(u)}">{e(nm)}</a></td><td>{e(v)}</td></tr>' for nm, u, v in rb['inputs']) + '</tbody></table>')
         if rb['steps']:
             h.append('<h3>Steps</h3><ol>' + ''.join(f'<li>{e(t)}</li>' for t in rb['steps']) + '</ol>')
@@ -488,12 +556,25 @@ for d in DATASETS:
     parts.append(dl(d['facts']))
     if d['files']:
         parts.append('<h3>Download</h3><ul class="files">' + ''.join(
-            f'<li><button type="button" class="dl" data-f="../../data/{e(f)}">{e(f)}</button><span>{e(kind)} &middot; {fsize(f)}</span></li>' for f, kind in d['files']) + '</ul>')
-        parts.append('<h3>Cite</h3><p class="cite">BUILD, Ateneo de Manila University (2026). <i>' + e(d['title']) + '</i>. PH Data Commons. Version 2026-12. Data package: <a href="https://doi.org/10.5281/zenodo.25122958">doi:10.5281/zenodo.25122958</a>.</p>')
+            (f'<li><a href="../../data/{e(f)}" download>{e(f)}</a><span>{e(kind)} &middot; {fsize(f)}</span></li>' if STANDALONE else
+             f'<li><button type="button" class="dl" data-f="../../data/{e(f)}">{e(f)}</button><span>{e(kind)} &middot; {fsize(f)}</span></li>') for f, kind in d['files']) + '</ul>')
+        if d.get('cite'):
+            parts.append('<h3>Cite</h3><p class="cite">' + e(d['cite']) + '</p>')
+        else:
+            parts.append('<h3>Cite</h3><p class="cite">BUILD, Ateneo de Manila University (2026). <i>' + e(d['title']) + '</i>. PH Data Commons. Version 2026-12. Data package: <a href="https://doi.org/10.5281/zenodo.25122958">doi:10.5281/zenodo.25122958</a>.</p>')
     parts.append('</aside></div>')
     head = ''
     body = '\n'.join(parts)
-    if d['files']:
+    browsable = [f for f, kind in d['files'] if f.endswith('.csv')]
+    if d['files'] and STANDALONE and browsable:
+        opts = ''.join(f'<option value="../../data/{e(f)}">{e(f)}</option>' for f in browsable)
+        body += ('\n<section class="wrap-in" id="browse"><h2>Browse rows</h2>'
+                 '<form class="filters" onsubmit="return false"><label>File <select id="bf">' + opts + '</select></label>'
+                 '<label>Search <input type="search" id="bq" placeholder="type to filter rows" autocomplete="off"></label>'
+                 '<span id="bcount" role="status">Loads when you search or press Show.</span> <button type="button" id="bgo">Show</button></form>'
+                 '<div class="scroll"><table class="plain" id="bt"></table></div></section>'
+                 '<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script><script src="../../browse.js"></script>')
+    elif d['files'] and not STANDALONE:
         body += '\n<p class="dlmsg" id="dlmsg" role="status"></p><script src="../../dl.js"></script>'
     if d.get('map'):
         head = '<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">'
@@ -503,10 +584,26 @@ for d in DATASETS:
     (out / 'index.html').write_text(page(d['title'] + ' | PH Data Commons', body, depth=2, extra_head=head))
 
 shutil.copy(ROOT / 'site_src' / 'style.css', SITE / 'style.css')
-shutil.copy(ROOT / 'site_src' / 'dl.js', SITE / 'dl.js')
+if STANDALONE:
+    shutil.copy(ROOT / 'site_src' / 'filter.js', SITE / 'filter.js')
+    shutil.copy(ROOT / 'site_src' / 'browse.js', SITE / 'browse.js')
+else:
+    shutil.copy(ROOT / 'site_src' / 'dl.js', SITE / 'dl.js')
 if WITH_DATA:
     (SITE / 'data').mkdir(exist_ok=True)
     for f in DATA.iterdir():
-        if f.suffix in ('.csv', '.geojson'):
+        if f.suffix in ('.csv', '.geojson', '.gz'):
             shutil.copy(f, SITE / 'data' / f.name)
+if STANDALONE:
+    import hashlib, datetime as _dt
+    man = {'version': '2026-12', 'built': _dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds'), 'files': {}, 'checks': {}}
+    for f in sorted((SITE / 'data').iterdir()) if (SITE / 'data').exists() else []:
+        man['files'][f.name] = {'bytes': f.stat().st_size, 'sha256': hashlib.sha256(f.read_bytes()).hexdigest()}
+    for k, v in CHECKS.items():
+        man['checks'][k] = {'passed': sum(1 for c in v['checks'] if c[3]), 'total': len(v['checks']),
+                            'failed': [c[0] for c in v['checks'] if not c[3]]}
+    man['datasets'] = [{'slug': d['slug'], 'title': d['title'], 'stage': d['status'], 'kind': d.get('kind', 'built'), 'coverage': d['coverage'],
+                        'rows': d['rows'], 'files': [f for f, _ in d['files']], 'source': d['source'][1], 'licence': d.get('licence', ''),
+                        'rebuild_from_public_sources': REBUILD[d['slug']]['verdict']} for d in DATASETS]
+    (SITE / 'manifest.json').write_text(json.dumps(man, indent=1, ensure_ascii=False))
 print('built', SITE)

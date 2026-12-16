@@ -5,7 +5,7 @@ Usage: python3 -I scripts/prepare_package.py <package_dir> <data_dir> [<census_t
   package_dir: the unpacked extraction-pipelines-data/ folder (Zenodo, doi:10.5281/zenodo.25122958)
   data_dir: where the CSV files and stats.json go
   census_text: optional. Tab-separated text of PSA's 2020 barangay workbook (2020-census-total-popn-brgy_adm4_new-pcode.xlsx,
-               sheet "2020 CPH"), as a text export of the workbook gives it. Empty cells are dropped in that text, so a row with
+               sheet "2020 CPH"), as Dropbox's text extraction gives it. Empty cells are dropped in that text, so a row with
                no old name has 12 fields and one with an old name has 13.
 
 Reads the package only; never writes into it. The catalog serves the same versions the paper reports
