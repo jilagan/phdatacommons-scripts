@@ -1,0 +1,19 @@
+{"about": "Held-out PSIC cases, written 17 Dec 2026 before any tuning on the dev set (psic_cases.json). Never tune on these. Codes checked against PSA PSIC 2019 titles.",
+ "cases": [
+  ["Beach resort and hotel offering rooms for overnight guests", "5510"],
+  ["Private tertiary hospital with emergency room and surgery", "8612"],
+  ["General contractor building condominiums and office towers", "4100"],
+  ["Bottler of carbonated soft drinks and bottled water", "1104"],
+  ["Auto repair shop doing car maintenance and body repair", "4520"],
+  ["Day spa and massage wellness centre", "9610"],
+  ["Non-life insurer selling motor and property insurance", "6512"],
+  ["Life insurance company selling life and pre-need plans", "6511"],
+  ["Gasoline station retailing fuel for motor vehicles", "4730"],
+  ["Bakery making pandesal and bread for neighbourhood stores", "1071"],
+  ["Electrical contractor installing wiring in buildings", "4321"],
+  ["Coffee shop chain serving espresso drinks", "5630"],
+  ["Online travel agency selling flights and tour packages", "7911"],
+  ["Real estate brokerage selling and leasing condo units for clients on commission", "6820"],
+  ["Manufacturer of generic pharmaceutical tablets and medicines", "2100"],
+  ["Domestic airline flying passengers between Philippine islands", "5110"]
+ ]}

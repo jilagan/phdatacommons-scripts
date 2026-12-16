@@ -1,0 +1,233 @@
+{
+ "summary": {
+  "cases": 16,
+  "exact": 11,
+  "same_group": 1,
+  "in_top3": 1,
+  "wrong": 3,
+  "by_confidence": {
+   "high": {
+    "n": 7,
+    "exact": 6
+   },
+   "low": {
+    "n": 4,
+    "exact": 2
+   },
+   "medium": {
+    "n": 5,
+    "exact": 3
+   }
+  }
+ },
+ "results": [
+  {
+   "text": "Beach resort and hotel offering rooms for overnight guests",
+   "gold": "5510",
+   "top": "5510",
+   "top_title": "Short term accommodation activities",
+   "confidence": "high",
+   "top3": [
+    "5510",
+    "9329",
+    "5590"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Private tertiary hospital with emergency room and surgery",
+   "gold": "8612",
+   "top": "8612",
+   "top_title": "Private hospitals, sanitaria and other similar activities",
+   "confidence": "low",
+   "top3": [
+    "8612",
+    "7500",
+    "8690"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "General contractor building condominiums and office towers",
+   "gold": "4100",
+   "top": "2817",
+   "top_title": "Manufacture of office machinery and equipment (except computers and peripheral equipment)",
+   "confidence": "medium",
+   "top3": [
+    "2817",
+    "4330",
+    "8129"
+   ],
+   "outcome": "wrong"
+  },
+  {
+   "text": "Bottler of carbonated soft drinks and bottled water",
+   "gold": "1104",
+   "top": "1105",
+   "top_title": "Manufacture of drinking water and mineral water",
+   "confidence": "low",
+   "top3": [
+    "1105",
+    "1104",
+    "4630"
+   ],
+   "outcome": "same group"
+  },
+  {
+   "text": "Auto repair shop doing car maintenance and body repair",
+   "gold": "4520",
+   "top": "4520",
+   "top_title": "Maintenance and repair of motor vehicles",
+   "confidence": "high",
+   "top3": [
+    "4520",
+    "3315",
+    "3312"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Day spa and massage wellness centre",
+   "gold": "9610",
+   "top": "9610",
+   "top_title": "Personal services for wellness, except sports activities",
+   "confidence": "high",
+   "top3": [
+    "9610",
+    "8810",
+    "8211"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Non-life insurer selling motor and property insurance",
+   "gold": "6512",
+   "top": "6820",
+   "top_title": "Real estate activities on a fee or contract basis",
+   "confidence": "high",
+   "top3": [
+    "6820",
+    "6811",
+    "6812"
+   ],
+   "outcome": "wrong"
+  },
+  {
+   "text": "Life insurance company selling life and pre-need plans",
+   "gold": "6511",
+   "top": "6623",
+   "top_title": "Pre-need plan activities",
+   "confidence": "low",
+   "top3": [
+    "6623",
+    "6622",
+    "6512"
+   ],
+   "outcome": "wrong"
+  },
+  {
+   "text": "Gasoline station retailing fuel for motor vehicles",
+   "gold": "4730",
+   "top": "4730",
+   "top_title": "Retail sale of automotive fuel in specialized stores",
+   "confidence": "medium",
+   "top3": [
+    "4730",
+    "4510",
+    "4530"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Bakery making pandesal and bread for neighbourhood stores",
+   "gold": "1071",
+   "top": "1071",
+   "top_title": "Manufacture of bakery products",
+   "confidence": "high",
+   "top3": [
+    "1071",
+    "4721",
+    "4751"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Electrical contractor installing wiring in buildings",
+   "gold": "4321",
+   "top": "4321",
+   "top_title": "Electrical installation",
+   "confidence": "medium",
+   "top3": [
+    "4321",
+    "2733",
+    "3314"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Coffee shop chain serving espresso drinks",
+   "gold": "5630",
+   "top": "5630",
+   "top_title": "Beverage serving activities",
+   "confidence": "high",
+   "top3": [
+    "5630",
+    "4630",
+    "8222"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Online travel agency selling flights and tour packages",
+   "gold": "7911",
+   "top": "7911",
+   "top_title": "Travel agency activities",
+   "confidence": "low",
+   "top3": [
+    "7911",
+    "7912",
+    "7990"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Real estate brokerage selling and leasing condo units for clients on commission",
+   "gold": "6820",
+   "top": "6820",
+   "top_title": "Real estate activities on a fee or contract basis",
+   "confidence": "medium",
+   "top3": [
+    "6820",
+    "6811",
+    "6812"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Manufacturer of generic pharmaceutical tablets and medicines",
+   "gold": "2100",
+   "top": "4642",
+   "top_title": "Wholesale of miscellaneous consumer goods",
+   "confidence": "medium",
+   "top3": [
+    "4642",
+    "2100",
+    "0119"
+   ],
+   "outcome": "in top 3"
+  },
+  {
+   "text": "Domestic airline flying passengers between Philippine islands",
+   "gold": "5110",
+   "top": "5110",
+   "top_title": "Passenger air transport",
+   "confidence": "high",
+   "top3": [
+    "5110",
+    "9640",
+    "2750"
+   ],
+   "outcome": "exact class"
+  }
+ ]
+}

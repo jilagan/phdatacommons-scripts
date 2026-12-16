@@ -15,12 +15,24 @@ STANDALONE = '--standalone' in sys.argv   # public static site: plain download l
 DATA, SITE = map(Path, args[:2])
 SANDBOX = Path(args[2]) if len(args) > 2 else None   # sandbox data dir; sandbox pages are built only when given
 ROOT = Path(__file__).resolve().parent.parent
+# Large files are served from a GitHub Release instead of the Pages artifact (an 85 MB artifact failed to deploy).
+RELEASE_URL = 'https://github.com/jilagan/phdatacommons-site/releases/download/data-2026-12/'
+RELEASE_MIN_BYTES = 5_000_000
 S = json.load(open(DATA / 'stats.json'))
 e = html.escape
 
 
 def n(x):
     return f'{x:,}'
+
+
+def on_release(name):
+    p = DATA / name
+    return STANDALONE and name.endswith('.gz') and p.exists() and p.stat().st_size >= RELEASE_MIN_BYTES
+
+
+def furl(name):
+    return RELEASE_URL + name if on_release(name) else f'../../data/{name}'
 
 
 def fsize(name):
@@ -351,6 +363,9 @@ AUDITED = {  # audits written up in the extraction-pipeline paper (doi:10.5281/z
 STATUS = {'review': ('Ready for review', 'st-review'), 'draft': ('Draft, known errors', 'st-draft'), 'prep': ('In preparation', 'st-prep'), 'sandbox': ('Sandbox' if STANDALONE else 'Sandbox, not public', 'st-sandbox'), 'linked': ('Linked source', 'st-linked')}
 
 
+NAV = [('index.html', 'Ask'), ('places.html', 'Places'), ('map.html', 'Map'), ('timeline.html', 'Timeline'), ('dashboard.html', 'Dashboard'), ('catalog.html', 'Datasets'), ('data.html', 'API')]
+
+
 def page(title, body, depth=0, extra_head=''):
     up = '../' * depth
     return f'''<!doctype html>
@@ -362,23 +377,23 @@ def page(title, body, depth=0, extra_head=''):
 <meta name="claude:search" content="A catalog of Philippine public datasets from the BUILD lab at Ateneo: barangay census and boundary crosswalk, NCR schools, industry codes, the national budget and startups. Each page lists the source, method, columns and known problems, in a ruled ledger layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css">
 {extra_head}
 </head>
 <body>
 <header class="mast">
   <div class="wrap mast-in">
-    <a class="brand" href="{up}index.html">PH Data Commons</a>
-    <span class="by">Ateneo BUILD</span>
+    <a class="brand" href="{up}index.html"><span class="mark">PH</span>PH Data Commons <span class="by">BUILD · Ateneo de Manila</span></a>
+    <nav class="nav">{''.join(f'<a href="{up}{href}">{lab}</a>' for href, lab in NAV) if STANDALONE else ''}<a href="https://github.com/jilagan/phdatacommons-scripts">Scripts</a></nav>
   </div>
 </header>
 <main class="wrap">
 {body}
 </main>
 <footer class="wrap foot">
-  <p>PH Data Commons is run by BUILD, John Gokongwei School of Management, Ateneo de Manila University. Each dataset page lists its sources and known problems.</p>
-  <p class="draftnote">{'Public preview. Every dataset is at the sandbox stage: under check, with its known problems listed. Build scripts: <a href="https://github.com/jilagan/phdatacommons-scripts">github.com/jilagan/phdatacommons-scripts</a>.' if STANDALONE else 'Private preview. Not yet released.' + (' Includes sandbox datasets.' if SANDBOX else '')}</p>
+  <p>BUILD, John Gokongwei School of Management, Ateneo de Manila University · Corrections: build.jgsom@ateneo.edu</p>
+  <p class="draftnote">{'Preview. Every dataset is at the sandbox stage, with its known problems listed.' if STANDALONE else 'Private preview. Not yet released.' + (' Includes sandbox datasets.' if SANDBOX else '')}</p>
 </footer>
 </body>
 </html>
@@ -439,7 +454,7 @@ for d in DATASETS:
     lab, cls = STATUS[d['status']]
     src_name, src_url = d['source']
     src = f'<a href="{e(src_url)}">{e(src_name)}</a>' if src_url else e(src_name)
-    parts = [f'''<nav class="crumb"><a href="../../index.html">All datasets</a></nav>
+    parts = [f'''<nav class="crumb"><a href="../../catalog.html">All datasets</a></nav>
 <header class="dhead">
   <span class="st {cls}">{lab}</span>
   <h1>{e(d['title'])}</h1>
@@ -556,7 +571,7 @@ for d in DATASETS:
     parts.append(dl(d['facts']))
     if d['files']:
         parts.append('<h3>Download</h3><ul class="files">' + ''.join(
-            (f'<li><a href="../../data/{e(f)}" download>{e(f)}</a><span>{e(kind)} &middot; {fsize(f)}</span></li>' if STANDALONE else
+            (f'<li><a href="{e(furl(f))}" download>{e(f)}</a><span>{e(kind)} &middot; {fsize(f)}</span></li>' if STANDALONE else
              f'<li><button type="button" class="dl" data-f="../../data/{e(f)}">{e(f)}</button><span>{e(kind)} &middot; {fsize(f)}</span></li>') for f, kind in d['files']) + '</ul>')
         if d.get('cite'):
             parts.append('<h3>Cite</h3><p class="cite">' + e(d['cite']) + '</p>')
@@ -571,9 +586,9 @@ for d in DATASETS:
         body += ('\n<section class="wrap-in" id="browse"><h2>Browse rows</h2>'
                  '<form class="filters" onsubmit="return false"><label>File <select id="bf">' + opts + '</select></label>'
                  '<label>Search <input type="search" id="bq" placeholder="type to filter rows" autocomplete="off"></label>'
-                 '<span id="bcount" role="status">Loads when you search or press Show.</span> <button type="button" id="bgo">Show</button></form>'
+                 '<span id="bcount" role="status"></span> <button type="button" id="bgo">Show</button></form>'
                  '<div class="scroll"><table class="plain" id="bt"></table></div></section>'
-                 '<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script><script src="../../browse.js"></script>')
+                 '<script src="../../papaparse.min.js"></script><script src="../../browse.js"></script>')
     elif d['files'] and not STANDALONE:
         body += '\n<p class="dlmsg" id="dlmsg" role="status"></p><script src="../../dl.js"></script>'
     if d.get('map'):
@@ -591,14 +606,21 @@ else:
     shutil.copy(ROOT / 'site_src' / 'dl.js', SITE / 'dl.js')
 if WITH_DATA:
     (SITE / 'data').mkdir(exist_ok=True)
+    RELEASE_DIR = SITE.parent / 'release'
     for f in DATA.iterdir():
         if f.suffix in ('.csv', '.geojson', '.gz'):
-            shutil.copy(f, SITE / 'data' / f.name)
+            if on_release(f.name):
+                RELEASE_DIR.mkdir(exist_ok=True)
+                shutil.copy(f, RELEASE_DIR / f.name)
+            else:
+                shutil.copy(f, SITE / 'data' / f.name)
 if STANDALONE:
     import hashlib, datetime as _dt
     man = {'version': '2026-12', 'built': _dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds'), 'files': {}, 'checks': {}}
     for f in sorted((SITE / 'data').iterdir()) if (SITE / 'data').exists() else []:
-        man['files'][f.name] = {'bytes': f.stat().st_size, 'sha256': hashlib.sha256(f.read_bytes()).hexdigest()}
+        man['files'][f.name] = {'bytes': f.stat().st_size, 'sha256': hashlib.sha256(f.read_bytes()).hexdigest(), 'url': 'data/' + f.name}
+    for f in sorted((SITE.parent / 'release').iterdir()) if (SITE.parent / 'release').exists() else []:
+        man['files'][f.name] = {'bytes': f.stat().st_size, 'sha256': hashlib.sha256(f.read_bytes()).hexdigest(), 'url': RELEASE_URL + f.name}
     for k, v in CHECKS.items():
         man['checks'][k] = {'passed': sum(1 for c in v['checks'] if c[3]), 'total': len(v['checks']),
                             'failed': [c[0] for c in v['checks'] if not c[3]]}

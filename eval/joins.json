@@ -1,0 +1,23 @@
+{"about": "Hand-checked join cases: a source's place spelling and the PSGC town it must map to (or null when no 2020 town exists). Checked against the PSGC names in the layer.",
+ "matcher_cases": [
+  ["NCR SECOND DISTRICT", "QUEZON", "Quezon City"],
+  ["QUEZON", "QUEZON", "Quezon"],
+  ["NCR THIRD DISTRICT", "KALOOKAN", "City of Caloocan"],
+  ["CEBU", "LAPU LAPU CITY OPON", "City of Lapu-Lapu"],
+  ["NEGROS OCCIDENTAL", "BACOLOD", "City of Bacolod"],
+  ["BASILAN", "ISABELA", "City of Isabela"],
+  ["ISABELA", "SANTIAGO", "City of Santiago"],
+  ["BATANGAS", "SANTO TOMAS", "City of Sto. Tomas"],
+  ["PAMPANGA", "SANTO TOMAS", "Sto. Tomas"],
+  ["BATANGAS", "MATAAS NA KAHOY", "Mataasnakahoy"],
+  ["PALAWAN", "BROOKES POINT", "Brooke'S Point"],
+  ["CEBU", "CORDOBA", "Cordova"],
+  ["BULACAN", "BALIWAG", "Baliuag"],
+  ["LANAO DEL SUR", "BUMBARAN", "Amai Manabilang"],
+  ["LANAO DEL SUR", "TAGOLOAN", "Tagoloan Ii"],
+  ["MISAMIS OCCIDENTAL", "OZAMIS", "City of Ozamiz"],
+  ["BOHOL", "JETAFE", "Getafe"],
+  ["DAVAO DEL SUR", "DAVAO", "City of Davao"],
+  ["SPECIAL GEOGRAPHIC AREA", "MALIDEGAO", null],
+  ["PAMPANGA", "PAMPANGA", null]
+ ]}

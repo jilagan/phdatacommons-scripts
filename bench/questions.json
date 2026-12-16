@@ -1,0 +1,210 @@
+[
+ {
+  "id": "q01",
+  "q": "What is the population of Makati?",
+  "gold": "SELECT value FROM observation WHERE place='PH1380300' AND variable='population'"
+ },
+ {
+  "id": "q02",
+  "q": "Population of Cebu province",
+  "gold": "SELECT value FROM observation WHERE place='PH07022' AND variable='population'"
+ },
+ {
+  "id": "q03",
+  "q": "Top 10 cities by population",
+  "gold": "SELECT p.name, o.value FROM observation o JOIN place p ON p.code=o.place WHERE o.variable='population' AND p.type='city' ORDER BY o.value DESC LIMIT 10"
+ },
+ {
+  "id": "q04",
+  "q": "Which provinces got the most flood-control money?",
+  "gold": "SELECT province_code, SUM(contract_cost_php) FROM flood_project WHERE funding_year IS NOT NULL AND province_code IN (SELECT code FROM place) GROUP BY province_code ORDER BY 2 DESC LIMIT 10"
+ },
+ {
+  "id": "q05",
+  "q": "Top 10 cities by flood-control contract cost per person",
+  "gold": "SELECT f.c, f.s*1.0/p.population_2020 AS v FROM (SELECT psgc_city_municipality c, SUM(contract_cost_php) s FROM flood_project WHERE funding_year IS NOT NULL GROUP BY 1) f JOIN place p ON p.code=f.c WHERE p.type='city' AND p.population_2020>=20000 ORDER BY v DESC LIMIT 10"
+ },
+ {
+  "id": "q06",
+  "q": "Flood-control cost in Davao City in 2023",
+  "gold": "SELECT SUM(contract_cost_php) FROM flood_project WHERE psgc_city_municipality='PH1130700' AND funding_year=2023"
+ },
+ {
+  "id": "q07",
+  "q": "How many flood control projects by region in 2024?",
+  "gold": "SELECT region_code, COUNT(*) FROM flood_project WHERE funding_year=2024 AND region_code IN (SELECT code FROM place) GROUP BY region_code"
+ },
+ {
+  "id": "q08",
+  "q": "Flood-control spending over time",
+  "gold": "SELECT funding_year, SUM(contract_cost_php) FROM flood_project WHERE funding_year IS NOT NULL AND region_code IN (SELECT code FROM place) GROUP BY funding_year ORDER BY 1"
+ },
+ {
+  "id": "q09",
+  "q": "Largest flood-control contractors in 2023",
+  "gold": "SELECT contractor, SUM(contract_cost_php) s FROM flood_project WHERE funding_year=2023 AND contractor<>'' GROUP BY contractor ORDER BY s DESC LIMIT 10"
+ },
+ {
+  "id": "q10",
+  "q": "Fixed broadband download speed by province",
+  "gold": "SELECT o.place, o.value FROM observation o JOIN place p ON p.code=o.place WHERE o.variable='fixed_download_mbps' AND p.type='province' AND o.period='2026-Q3'"
+ },
+ {
+  "id": "q11",
+  "q": "Fastest 5 cities for mobile internet",
+  "gold": "SELECT o.place, o.value FROM observation o JOIN place p ON p.code=o.place WHERE o.variable='mobile_download_mbps' AND p.type='city' AND o.period='2026-Q3' ORDER BY o.value DESC LIMIT 5"
+ },
+ {
+  "id": "q12",
+  "q": "Internet speed in Makati vs Davao over time",
+  "gold": "SELECT period, value FROM observation WHERE variable='fixed_download_mbps' AND place IN ('PH1380300','PH1130700')"
+ },
+ {
+  "id": "q13",
+  "q": "Philippine fixed broadband speed trend",
+  "gold": "SELECT period, value FROM observation WHERE variable='fixed_download_mbps' AND place='PH'"
+ },
+ {
+  "id": "q14",
+  "q": "Slowest 10 provinces for fixed broadband in 2024",
+  "gold": "SELECT o.place, o.value FROM observation o JOIN place p ON p.code=o.place WHERE o.variable='fixed_download_mbps' AND p.type='province' AND o.period='2024-Q4' ORDER BY o.value ASC LIMIT 10"
+ },
+ {
+  "id": "q15",
+  "q": "NO2 over Metro Manila by month",
+  "gold": "SELECT period, value FROM observation WHERE variable='no2_umol_m2'"
+ },
+ {
+  "id": "q16",
+  "q": "Startups per 100k people, top 15 cities",
+  "gold": "SELECT p.code, COUNT(*)*100000.0/p.population_2020 v FROM organisation o JOIN place p ON p.code=o.psgc_city_municipality WHERE o.types LIKE '%Startup%' AND p.population_2020>=20000 GROUP BY p.code ORDER BY v DESC LIMIT 15"
+ },
+ {
+  "id": "q17",
+  "q": "Which cities have the most startups?",
+  "gold": "SELECT psgc_city_municipality, COUNT(*) n FROM organisation WHERE types LIKE '%Startup%' GROUP BY 1 ORDER BY n DESC LIMIT 10"
+ },
+ {
+  "id": "q18",
+  "q": "List startups in Pasig",
+  "gold": "SELECT name FROM organisation WHERE psgc_city_municipality='PH1381200' AND types LIKE '%Startup%'"
+ },
+ {
+  "id": "q19",
+  "q": "LGU revenue of Quezon City over time",
+  "gold": "SELECT year, revenue FROM lgu_finance WHERE place='PH1381300' ORDER BY year"
+ },
+ {
+  "id": "q20",
+  "q": "Top 10 cities by LGU revenue in 2025",
+  "gold": "SELECT place, revenue FROM lgu_finance WHERE year=2025 AND place IN (SELECT code FROM place WHERE type='city') ORDER BY revenue DESC LIMIT 10"
+ },
+ {
+  "id": "q21",
+  "q": "COA audit opinions on LGUs in 2024",
+  "gold": "SELECT opinion, COUNT(*) FROM lgu_audit_opinion WHERE year=2024 GROUP BY opinion"
+ },
+ {
+  "id": "q22",
+  "q": "Audit opinion history of Caloocan",
+  "gold": "SELECT year, opinion FROM lgu_audit_opinion WHERE place='PH1380100' ORDER BY year"
+ },
+ {
+  "id": "q23",
+  "q": "National budget 2025 by department",
+  "gold": "SELECT department, SUM(amount) s FROM budget WHERE budget_type='GAA' AND fiscal_year=2025 GROUP BY department ORDER BY s DESC LIMIT 10"
+ },
+ {
+  "id": "q24",
+  "q": "DPWH budget over time",
+  "gold": "SELECT fiscal_year, SUM(amount) FROM budget WHERE budget_type='GAA' AND lower(department) LIKE '%(dpwh)%' GROUP BY fiscal_year ORDER BY 1"
+ },
+ {
+  "id": "q25",
+  "q": "Proposed 2026 budget by region",
+  "gold": "SELECT region, SUM(amount) FROM budget WHERE budget_type='NEP' AND fiscal_year=2026 GROUP BY region"
+ },
+ {
+  "id": "q26",
+  "q": "Bills about flood control by Congress",
+  "gold": "SELECT congress, COUNT(*) FROM bill WHERE lower(title) LIKE '%flood control%' OR lower(subjects) LIKE '%flood control%' GROUP BY congress, chamber"
+ },
+ {
+  "id": "q27",
+  "q": "How many Senate bills were filed per Congress?",
+  "gold": "SELECT congress, COUNT(*) FROM bill WHERE chamber='SB' GROUP BY congress"
+ },
+ {
+  "id": "q28",
+  "q": "Total pay of officials by agency in 2024",
+  "gold": "SELECT agency, total_pay_php FROM salary_agency_year WHERE year=2024 ORDER BY total_pay_php DESC LIMIT 10"
+ },
+ {
+  "id": "q29",
+  "q": "Schools per city in NCR",
+  "gold": "SELECT city, COUNT(*) FROM school GROUP BY city"
+ },
+ {
+  "id": "q30",
+  "q": "Flood-control cost vs fixed download speed by province",
+  "gold": "SELECT f.province_code, f.s, o.value FROM (SELECT province_code, SUM(contract_cost_php) s FROM flood_project WHERE funding_year IS NOT NULL GROUP BY 1) f JOIN observation o ON o.place=f.province_code AND o.variable='fixed_download_mbps' AND o.period='2026-Q3' JOIN place p ON p.code=f.province_code"
+ },
+ {
+  "id": "q31",
+  "q": "Mobile speed tests in Cebu City 2025 Q2",
+  "gold": "SELECT value FROM observation WHERE place='PH0730600' AND variable='mobile_tests' AND period='2025-Q2'"
+ },
+ {
+  "id": "q32",
+  "q": "Audit findings in Iloilo City over the years",
+  "gold": "SELECT period, value FROM observation WHERE place='PH0631000' AND variable='audit_findings' ORDER BY period"
+ },
+ {
+  "id": "p01",
+  "q": "how much did DPWH spend on flood works in Bulacan",
+  "gold": "SELECT SUM(contract_cost_php) FROM flood_project WHERE province_code='PH03014' AND funding_year IS NOT NULL",
+  "paraphrase": true
+ },
+ {
+  "id": "p02",
+  "q": "where is broadband slowest",
+  "gold": "SELECT o.place, o.value FROM observation o JOIN place p ON p.code=o.place WHERE o.variable='fixed_download_mbps' AND p.type='city' AND o.period='2026-Q3' ORDER BY o.value ASC LIMIT 10",
+  "paraphrase": true
+ },
+ {
+  "id": "p03",
+  "q": "Is Taguig richer than Makati? compare assets",
+  "gold": "SELECT value FROM observation WHERE variable='lgu_assets' AND place IN ('PH1381500','PH1380300') AND period='2025'",
+  "paraphrase": true
+ },
+ {
+  "id": "p04",
+  "q": "Which region has the most people",
+  "gold": "SELECT o.place, o.value FROM observation o JOIN place p ON p.code=o.place WHERE variable='population' AND p.type='region' ORDER BY o.value DESC LIMIT 10",
+  "paraphrase": true
+ },
+ {
+  "id": "p05",
+  "q": "how many barangays does Quezon City have",
+  "gold": "SELECT COUNT(*) FROM place WHERE parent='PH1381300' AND type='barangay'",
+  "paraphrase": true
+ },
+ {
+  "id": "p06",
+  "q": "show the share of LGUs with an unmodified opinion each year",
+  "gold": "SELECT year, AVG(opinion='Unmodified') FROM lgu_audit_opinion GROUP BY year",
+  "paraphrase": true
+ },
+ {
+  "id": "p07",
+  "q": "average salary of BSP officials over time",
+  "gold": "SELECT year, avg_pay_php FROM salary_agency_year WHERE agency LIKE '%Bangko Sentral%' ORDER BY year",
+  "paraphrase": true
+ },
+ {
+  "id": "p08",
+  "q": "flood projects started in Pampanga that were finished late",
+  "gold": "SELECT contract_id FROM flood_project WHERE province_code='PH03054' AND completion_date_actual > completion_date_original",
+  "paraphrase": true
+ }
+]

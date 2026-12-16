@@ -1,0 +1,227 @@
+{
+ "summary": {
+  "cases": 20,
+  "pass_": 20
+ },
+ "cases": [
+  {
+   "source": "QUEZON, NCR SECOND DISTRICT",
+   "expected": "Quezon City",
+   "got": "Quezon City",
+   "method": "exact",
+   "confidence": 1.0,
+   "pass_": true
+  },
+  {
+   "source": "QUEZON, QUEZON",
+   "expected": "Quezon",
+   "got": "Quezon",
+   "method": "exact",
+   "confidence": 1.0,
+   "pass_": true
+  },
+  {
+   "source": "KALOOKAN, NCR THIRD DISTRICT",
+   "expected": "City of Caloocan",
+   "got": "City of Caloocan",
+   "method": "spelling-fix",
+   "confidence": 0.95,
+   "pass_": true
+  },
+  {
+   "source": "LAPU LAPU CITY OPON, CEBU",
+   "expected": "City of Lapu-Lapu",
+   "got": "City of Lapu-Lapu",
+   "method": "prefix",
+   "confidence": 0.9,
+   "pass_": true
+  },
+  {
+   "source": "BACOLOD, NEGROS OCCIDENTAL",
+   "expected": "City of Bacolod",
+   "got": "City of Bacolod",
+   "method": "exact",
+   "confidence": 1.0,
+   "pass_": true
+  },
+  {
+   "source": "ISABELA, BASILAN",
+   "expected": "City of Isabela",
+   "got": "City of Isabela",
+   "method": "exact",
+   "confidence": 1.0,
+   "pass_": true
+  },
+  {
+   "source": "SANTIAGO, ISABELA",
+   "expected": "City of Santiago",
+   "got": "City of Santiago",
+   "method": "exact",
+   "confidence": 1.0,
+   "pass_": true
+  },
+  {
+   "source": "SANTO TOMAS, BATANGAS",
+   "expected": "City of Sto. Tomas",
+   "got": "City of Sto. Tomas",
+   "method": "fuzzy",
+   "confidence": 0.9,
+   "pass_": true
+  },
+  {
+   "source": "SANTO TOMAS, PAMPANGA",
+   "expected": "Sto. Tomas",
+   "got": "Sto. Tomas",
+   "method": "fuzzy",
+   "confidence": 0.9,
+   "pass_": true
+  },
+  {
+   "source": "MATAAS NA KAHOY, BATANGAS",
+   "expected": "Mataasnakahoy",
+   "got": "Mataasnakahoy",
+   "method": "fuzzy",
+   "confidence": 0.93,
+   "pass_": true
+  },
+  {
+   "source": "BROOKES POINT, PALAWAN",
+   "expected": "Brooke'S Point",
+   "got": "Brooke'S Point",
+   "method": "fuzzy",
+   "confidence": 0.96,
+   "pass_": true
+  },
+  {
+   "source": "CORDOBA, CEBU",
+   "expected": "Cordova",
+   "got": "Cordova",
+   "method": "fuzzy",
+   "confidence": 0.86,
+   "pass_": true
+  },
+  {
+   "source": "BALIWAG, BULACAN",
+   "expected": "Baliuag",
+   "got": "Baliuag",
+   "method": "fuzzy",
+   "confidence": 0.86,
+   "pass_": true
+  },
+  {
+   "source": "BUMBARAN, LANAO DEL SUR",
+   "expected": "Amai Manabilang",
+   "got": "Amai Manabilang",
+   "method": "spelling-fix",
+   "confidence": 0.95,
+   "pass_": true
+  },
+  {
+   "source": "TAGOLOAN, LANAO DEL SUR",
+   "expected": "Tagoloan Ii",
+   "got": "Tagoloan Ii",
+   "method": "fuzzy",
+   "confidence": 0.84,
+   "pass_": true
+  },
+  {
+   "source": "OZAMIS, MISAMIS OCCIDENTAL",
+   "expected": "City of Ozamiz",
+   "got": "City of Ozamiz",
+   "method": "spelling-fix",
+   "confidence": 0.95,
+   "pass_": true
+  },
+  {
+   "source": "JETAFE, BOHOL",
+   "expected": "Getafe",
+   "got": "Getafe",
+   "method": "spelling-fix",
+   "confidence": 0.95,
+   "pass_": true
+  },
+  {
+   "source": "DAVAO, DAVAO DEL SUR",
+   "expected": "City of Davao",
+   "got": "City of Davao",
+   "method": "exact",
+   "confidence": 1.0,
+   "pass_": true
+  },
+  {
+   "source": "MALIDEGAO, SPECIAL GEOGRAPHIC AREA",
+   "expected": null,
+   "got": null,
+   "method": "none",
+   "confidence": 0.0,
+   "pass_": true
+  },
+  {
+   "source": "PAMPANGA, PAMPANGA",
+   "expected": null,
+   "got": null,
+   "method": "none",
+   "confidence": 0.0,
+   "pass_": true
+  }
+ ],
+ "join_report": [
+  {
+   "dataset": "comelec-openhalalan",
+   "key": "COMELEC province + town name",
+   "level": "city",
+   "method": "name: exact, spelling fix, prefix, fuzzy in province",
+   "matched": 1793,
+   "total": 1809,
+   "rate": 0.9912,
+   "note": "exact 1688, fuzzy 12, none 16, prefix 85, spelling-fix 8"
+  },
+  {
+   "dataset": "bettergov-coa-lgu",
+   "key": "COA LGU (PSGC in source, else name + province)",
+   "level": "city, province",
+   "method": "code, then name",
+   "matched": 1712,
+   "total": 1934,
+   "rate": 0.8852,
+   "note": "Unmatched are mostly LGUs renamed or merged before 2020"
+  },
+  {
+   "dataset": "dpwh-flood-control",
+   "key": "PSGC city code in source",
+   "level": "city",
+   "method": "code",
+   "matched": 9824,
+   "total": 9855,
+   "rate": 0.9969,
+   "note": "29 rows have no PSGC code"
+  },
+  {
+   "dataset": "startuppulse",
+   "key": "coordinates dropped into 2023 barangay boundaries, then 2020 crosswalk",
+   "level": "barangay",
+   "method": "point in polygon",
+   "matched": 645,
+   "total": 645,
+   "rate": 1.0,
+   "note": ""
+  },
+  {
+   "dataset": "dbm-gaa",
+   "key": "UACS region code",
+   "level": "region",
+   "method": "code (00 = central office, no region)",
+   "matched": 20830,
+   "total": 20852,
+   "rate": 0.9989,
+   "note": ""
+  }
+ ],
+ "flags": {
+  "fuzzy": 12,
+  "name+province": 63,
+  "none": 16,
+  "prefix": 85,
+  "spelling-fix": 8
+ }
+}

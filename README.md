@@ -30,6 +30,12 @@ Scripts that build the PH Data Commons catalog of Philippine public datasets, ru
 - NCR schools: the first-pass file (3,854 records) still holds school-head names, and the scraped DepEd web lists were not archived publicly.
 - Startup database: not released yet.
 
+## Query service
+
+`scripts/build_semantic.py` joins the datasets into one SQLite query layer (places by PSGC, years, fact tables). `scripts/build_app.py` writes the site's Ask, Map, Timeline, Gallery, Classify and Eval pages. `site_src/app/planner.js` turns questions into SQL. `scripts/export_pg.py` and `supabase/functions/pdc-query` serve the same layer from a read-only Postgres schema, so browsers get query results only.
+
+`eval/run_all.sh <semantic_dir> <places.json> <psic.json> <out_dir>` reruns every evaluation: published figures (`eval/published.json`, each with its source), hand-checked place joins, PSIC classification (development and held-out cases) and the benchmark (`bench/`).
+
 ## Contributing a dataset
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Each dataset lives in `datasets/<id>/` with a `dataset.json`, a `prepare.py` and a README. Pull requests are checked automatically (`tools/check_dataset.py`), and the report is posted as a comment.

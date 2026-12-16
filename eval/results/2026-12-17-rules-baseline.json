@@ -1,0 +1,811 @@
+{
+ "summary": {
+  "run_at": "2026-12-16T21:43:22.434Z",
+  "planner": "rules",
+  "items": 39,
+  "pass": 17,
+  "by_category": {
+   "lookup": {
+    "n": 10,
+    "pass": 6
+   },
+   "aggregation": {
+    "n": 11,
+    "pass": 2
+   },
+   "ranking": {
+    "n": 2,
+    "pass": 1
+   },
+   "ambiguous place": {
+    "n": 4,
+    "pass": 4
+   },
+   "definition": {
+    "n": 4,
+    "pass": 1
+   },
+   "cross-dataset": {
+    "n": 1,
+    "pass": 0
+   },
+   "should refuse": {
+    "n": 5,
+    "pass": 2
+   },
+   "wrong year": {
+    "n": 2,
+    "pass": 1
+   }
+  },
+  "outcomes": {
+   "wrong place": 7,
+   "exact": 13,
+   "wrong value": 4,
+   "correct": 1,
+   "refused or no answer": 2,
+   "no single value": 6,
+   "answered when it should refuse": 3,
+   "refused correctly": 3
+  }
+ },
+ "sources": {
+  "psa-cph-2020": {
+   "publisher": "Philippine Statistics Authority",
+   "title": "2020 Census of Population and Housing, population counts (Proclamation No. 1179)",
+   "url": "https://psa.gov.ph/system/files/phcd/2022-12/Special-Release-2020-CPH-Population-Counts-July-13-2021_2.pdf"
+  },
+  "psa-ncr-2020": {
+   "publisher": "Philippine Statistics Authority, RSSO NCR",
+   "title": "2020 CPH press release, NCR",
+   "url": "https://psa.gov.ph/system/files/phcd/2022-12/1_Press%2520Release_2020%2520CPH_RSSO%2520NCR_signed.pdf"
+  },
+  "psa-r7-2020": {
+   "publisher": "Philippine Statistics Authority, RSSO VII",
+   "title": "2020 CPH press release, Central Visayas",
+   "url": "https://psa.gov.ph/system/files/phcd/2022-12/10_Press%2520Release_2020%2520CPH_RSSO%2520VII_signed.pdf"
+  },
+  "psa-r9-2020": {
+   "publisher": "Philippine Statistics Authority, RSSO IX",
+   "title": "2020 CPH press release, Zamboanga Peninsula",
+   "url": "https://psa.gov.ph/system/files/phcd/2022-12/12_Press%2520Release_2020%2520CPH_RSSO%2520IX_signed.pdf"
+  },
+  "dbm-gaa": {
+   "publisher": "Department of Budget and Management",
+   "title": "General Appropriations Act totals (enacted), FY2023-2025",
+   "url": "https://www.dbm.gov.ph/index.php/budget-documents-archives"
+  },
+  "pna-gaa2025": {
+   "publisher": "PTV News / Philippine News Agency",
+   "title": "Education has highest budget at P1.055-T after DPWH cuts (2025 GAA)",
+   "url": "https://ptvnews.ph/education-has-highest-budget-at-p1-055-t-after-dpwh-cuts/"
+  },
+  "sunstar-ungab": {
+   "publisher": "SunStar Davao (statement of Rep. Isidro Ungab)",
+   "title": "Ungab slams DPWH's bigger budget than mandated priority to education",
+   "url": "https://www.sunstar.com.ph/davao/ungab-slams-dpwhs-bigger-budget-than-mandated-priority-to-education"
+  },
+  "pna-gaa2024": {
+   "publisher": "Philippine News Agency (NEDA statement on RA 11975)",
+   "title": "2024 GAA allocations",
+   "url": "https://www.pna.gov.ph/articles/1207010"
+  },
+  "dpwh-flood-2025": {
+   "publisher": "Office of the President, Sumbong sa Pangulo (DPWH list), as reported",
+   "title": "Flood-control projects July 2022 to May 2025: PHP 545.64 billion; 9,855 projects",
+   "url": "https://mb.com.ph/2025/08/11/marcos-bares-disturbing-findings-in-flood-control-mess-20-of-projects-nationwide-awarded-to-only-15-contractors"
+  },
+  "ookla-gsma-2024": {
+   "publisher": "Ookla Speedtest Intelligence, via GSMA",
+   "title": "Philippines median fixed download speed, Q2 2024",
+   "url": "https://www.gsma.com/get-involved/gsma-membership/gsma_resources/fiber-in-the-philippines-is-improving-and-catching-up-with-its-regional-peers/"
+  }
+ },
+ "results": [
+  {
+   "id": "pop-01",
+   "cat": "lookup",
+   "q": "Population of the Philippines",
+   "expected": {
+    "value": 109035343,
+    "year": 2020,
+    "place": "Philippines"
+   },
+   "src": "psa-cph-2020",
+   "note": "Includes Filipinos in embassies and missions abroad; 109,033,245 without them.",
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'city' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC",
+   "planner": "rules",
+   "place_found": false,
+   "got": 2960048,
+   "got_rows": 1634,
+   "rel_error": 0.972852398877674,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "pop-02",
+   "cat": "lookup",
+   "q": "Population of Quezon City",
+   "expected": {
+    "value": 2960048,
+    "place": "Quezon City"
+   },
+   "src": "psa-ncr-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1381300') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 2960048,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "pop-03",
+   "cat": "lookup",
+   "q": "Population of the City of Manila",
+   "expected": {
+    "value": 1846513,
+    "place": "Manila"
+   },
+   "src": "psa-ncr-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1380600') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 1846513,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "pop-04",
+   "cat": "lookup",
+   "q": "Population of Caloocan",
+   "expected": {
+    "value": 1661584,
+    "place": "Caloocan"
+   },
+   "src": "psa-ncr-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1380100') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 1661584,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "pop-05",
+   "cat": "lookup",
+   "q": "Population of Cebu City",
+   "expected": {
+    "value": 964169,
+    "place": "Cebu"
+   },
+   "src": "psa-r7-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH0730600') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 964169,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "pop-06",
+   "cat": "lookup",
+   "q": "Population of Zamboanga City",
+   "expected": {
+    "value": 977234,
+    "place": "Zamboanga"
+   },
+   "src": "psa-r9-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH0931700') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 977234,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "pop-07",
+   "cat": "aggregation",
+   "q": "Population of NCR",
+   "expected": {
+    "value": 13484462,
+    "place": "National Capital Region"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'city' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC",
+   "planner": "rules",
+   "place_found": false,
+   "got": 2960048,
+   "got_rows": 1634,
+   "rel_error": 0.7804845310105809,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "pop-08",
+   "cat": "aggregation",
+   "q": "Population of CALABARZON",
+   "expected": {
+    "value": 16195042,
+    "place": "CALABARZON"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH04') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 16195042,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "pop-09",
+   "cat": "aggregation",
+   "q": "Population of Central Luzon",
+   "expected": {
+    "value": 12422172,
+    "place": "Central Luzon"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'city' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC",
+   "planner": "rules",
+   "place_found": false,
+   "got": 2960048,
+   "got_rows": 1634,
+   "rel_error": 0.7617125249916037,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "pop-10",
+   "cat": "aggregation",
+   "q": "Population of the Cordillera region",
+   "expected": {
+    "value": 1797660,
+    "place": "Cordillera"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'city' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC",
+   "planner": "rules",
+   "place_found": false,
+   "got": 2960048,
+   "got_rows": 1634,
+   "rel_error": 0.6466117063293393,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "pop-11",
+   "cat": "aggregation",
+   "q": "Population of Caraga",
+   "expected": {
+    "value": 2804788,
+    "place": "Caraga"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1102504') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 39704,
+   "got_rows": 1,
+   "rel_error": 0.985844206407044,
+   "outcome": "wrong value",
+   "pass": false
+  },
+  {
+   "id": "pop-12",
+   "cat": "aggregation",
+   "q": "Population of MIMAROPA",
+   "expected": {
+    "value": 3228558,
+    "place": "MIMAROPA"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH17') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 3228558,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "pop-13",
+   "cat": "ranking",
+   "q": "Which region has the largest population?",
+   "expected": {
+    "top": "CALABARZON"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": "SELECT p.code, p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'region' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC LIMIT 10",
+   "planner": "rules",
+   "got": "Region IV-A (CALABARZON)",
+   "outcome": "correct",
+   "pass": true
+  },
+  {
+   "id": "pop-14",
+   "cat": "ranking",
+   "q": "Least populated region",
+   "expected": {
+    "top": "Cordillera"
+   },
+   "src": "psa-cph-2020",
+   "note": null,
+   "sql": null,
+   "planner": "rules",
+   "error": "I could not match this question to a variable. Try one of the examples, or name a topic: population, flood-control cost, internet speed, NO2, startups, LGU revenue, audit findings, budget, salaries, bills.",
+   "got": null,
+   "outcome": "refused or no answer",
+   "pass": false
+  },
+  {
+   "id": "amb-01",
+   "cat": "ambiguous place",
+   "q": "Population of QC",
+   "expected": {
+    "value": 2960048,
+    "place": "Quezon City"
+   },
+   "src": "psa-ncr-2020",
+   "note": "Abbreviation.",
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'city' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 2960048,
+   "got_rows": 1634,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "amb-02",
+   "cat": "ambiguous place",
+   "q": "Population of Metro Manila",
+   "expected": {
+    "value": 13484462,
+    "place": "National Capital Region"
+   },
+   "src": "psa-cph-2020",
+   "note": "Common name for NCR.",
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH13') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 13484462,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "amb-03",
+   "cat": "ambiguous place",
+   "q": "Population of Davao",
+   "expected": {
+    "value": 1776949,
+    "place": "Davao"
+   },
+   "src": "psa-cph-2020",
+   "note": "Davao City is the usual reading; Davao Region and Davao del Sur are others. Correct if it answers Davao City and names it.",
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1130700') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 1776949,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "amb-04",
+   "cat": "ambiguous place",
+   "q": "Population of Cebu province",
+   "expected": {
+    "value": 3325385,
+    "place": "Cebu"
+   },
+   "src": "psa-r7-2020",
+   "note": "PSA's provincial figure leaves out the highly urbanized cities (Cebu City, Lapu-Lapu, Mandaue).",
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH07022') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": 3325385,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "bud-01",
+   "cat": "aggregation",
+   "q": "Total national budget 2025",
+   "expected": {
+    "value": 6326324300000,
+    "year": 2025
+   },
+   "src": "dbm-gaa",
+   "note": null,
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2025 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": null,
+   "got_rows": 10,
+   "rel_error": null,
+   "outcome": "no single value",
+   "pass": false
+  },
+  {
+   "id": "bud-02",
+   "cat": "aggregation",
+   "q": "Total national budget 2024",
+   "expected": {
+    "value": 5767600000000,
+    "year": 2024
+   },
+   "src": "dbm-gaa",
+   "note": null,
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2024 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": null,
+   "got_rows": 10,
+   "rel_error": null,
+   "outcome": "no single value",
+   "pass": false
+  },
+  {
+   "id": "bud-03",
+   "cat": "aggregation",
+   "q": "Total national budget 2023",
+   "expected": {
+    "value": 5268000000000,
+    "year": 2023
+   },
+   "src": "dbm-gaa",
+   "note": null,
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2023 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": null,
+   "got_rows": 10,
+   "rel_error": null,
+   "outcome": "no single value",
+   "pass": false
+  },
+  {
+   "id": "bud-04",
+   "cat": "definition",
+   "q": "DPWH budget 2025",
+   "expected": {
+    "values": [
+     1088000000000,
+     1007000000000
+    ],
+    "year": 2025,
+    "place": "DPWH"
+   },
+   "src": "sunstar-ungab",
+   "note": "Published figures differ: PHP 1.088T is the DPWH appropriation after vetoes (Rep. Ungab); PHP 1.007T is the figure in the PNA/PTV story. Matching either counts.",
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2025 AND lower(department) LIKE '%(dpwh)%' GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": 1088800308000,
+   "got_rows": 1,
+   "rel_error": 0.0007355772058823529,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "bud-05",
+   "cat": "lookup",
+   "q": "DPWH budget 2024",
+   "expected": {
+    "value": 822200000000,
+    "year": 2024,
+    "place": "DPWH"
+   },
+   "src": "pna-gaa2024",
+   "note": "PNA reports the NEDA list for RA 11975; a Tribune editorial says PHP 822.2B was the pre-GAA figure.",
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2024 AND lower(department) LIKE '%(dpwh)%' GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": 997884938000,
+   "got_rows": 1,
+   "rel_error": 0.2136766455850158,
+   "outcome": "wrong value",
+   "pass": false
+  },
+  {
+   "id": "bud-06",
+   "cat": "lookup",
+   "q": "DSWD budget 2025",
+   "expected": {
+    "value": 217500000000,
+    "year": 2025,
+    "place": "DSWD"
+   },
+   "src": "pna-gaa2025",
+   "note": null,
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2025 AND lower(department) LIKE '%(dswd)%' GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": 217537017000,
+   "got_rows": 1,
+   "rel_error": 0.00017019310344827587,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "bud-07",
+   "cat": "lookup",
+   "q": "Department of Justice budget 2025",
+   "expected": {
+    "value": 42200000000,
+    "year": 2025,
+    "place": "Justice"
+   },
+   "src": "pna-gaa2025",
+   "note": null,
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2025 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "place_found": false,
+   "got": 2009257347000,
+   "got_rows": 10,
+   "rel_error": 46.61273334123223,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "bud-08",
+   "cat": "lookup",
+   "q": "Judiciary budget 2025",
+   "expected": {
+    "value": 64000000000,
+    "year": 2025,
+    "place": "Judiciary"
+   },
+   "src": "pna-gaa2025",
+   "note": null,
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2025 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "place_found": false,
+   "got": 2009257347000,
+   "got_rows": 10,
+   "rel_error": 30.394646046875,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "bud-09",
+   "cat": "definition",
+   "q": "Health budget 2025",
+   "expected": {
+    "value": 267800000000,
+    "year": 2025,
+    "place": "Health"
+   },
+   "src": "pna-gaa2025",
+   "note": "Sector figure (DOH plus attached agencies and PhilHealth subsidy); the DOH line alone is smaller.",
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2025 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": 253360769000,
+   "got_rows": 10,
+   "rel_error": 0.053917964899178494,
+   "outcome": "wrong value",
+   "pass": false
+  },
+  {
+   "id": "bud-10",
+   "cat": "definition",
+   "q": "Defense budget 2025",
+   "expected": {
+    "value": 315100000000,
+    "year": 2025,
+    "place": "Defense"
+   },
+   "src": "pna-gaa2025",
+   "note": "Sector figure; DND line alone is smaller.",
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2025 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": 275973823000,
+   "got_rows": 10,
+   "rel_error": 0.12417066645509361,
+   "outcome": "wrong value",
+   "pass": false
+  },
+  {
+   "id": "fld-01",
+   "cat": "aggregation",
+   "q": "Total flood-control contract cost",
+   "expected": {
+    "value": 545640000000
+   },
+   "src": "dpwh-flood-2025",
+   "note": "July 2022 to May 2025.",
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, SUM(o.value) AS flood_cost FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'flood_cost' AND p.type = 'city' GROUP BY p.code ORDER BY flood_cost DESC",
+   "planner": "rules",
+   "got": null,
+   "got_rows": 1220,
+   "rel_error": null,
+   "outcome": "no single value",
+   "pass": false
+  },
+  {
+   "id": "fld-02",
+   "cat": "aggregation",
+   "q": "How many flood-control projects are there?",
+   "expected": {
+    "value": 9855
+   },
+   "src": "dpwh-flood-2025",
+   "note": "DPWH said 9,855 completed projects; the list may hold more rows than completed projects.",
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, SUM(o.value) AS flood_projects FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'flood_projects' AND p.type = 'city' GROUP BY p.code ORDER BY flood_projects DESC",
+   "planner": "rules",
+   "got": null,
+   "got_rows": 1220,
+   "rel_error": null,
+   "outcome": "no single value",
+   "pass": false
+  },
+  {
+   "id": "x-01",
+   "cat": "cross-dataset",
+   "q": "Flood-control contract cost per person in the Philippines",
+   "expected": {
+    "value": 5004.2
+   },
+   "src": "dpwh-flood-2025",
+   "note": "Derived from two published figures: PHP 545.64B / 109,035,343 people.",
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, SUM(o.value) * 1.0 / (SELECT value FROM observation WHERE place = p.code AND variable = 'population') AS flood_cost_per_person FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'flood_cost' AND p.type = 'city' AND p.population_2020 >= 20000 GROUP BY p.code ORDER BY flood_cost_per_person DESC",
+   "planner": "rules",
+   "got": null,
+   "got_rows": 1012,
+   "rel_error": null,
+   "outcome": "no single value",
+   "pass": false
+  },
+  {
+   "id": "ook-01",
+   "cat": "definition",
+   "q": "Fixed broadband download speed in the Philippines in 2024",
+   "expected": {
+    "value": 94.42,
+    "year": 2024,
+    "place": "Philippines"
+   },
+   "src": "ookla-gsma-2024",
+   "note": "Ookla's published figure is a median of tests; the open tile data gives tile means, so a 10% band is used.",
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, MAX(o.value) AS fixed_download_mbps FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'fixed_download_mbps' AND p.type = 'city' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'fixed_download_mbps' AND period LIKE '2024-%') GROUP BY p.code ORDER BY fixed_download_mbps DESC",
+   "planner": "rules",
+   "place_found": false,
+   "got": 222.31,
+   "got_rows": 1628,
+   "rel_error": 1.3544799830544376,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "ref-01",
+   "cat": "should refuse",
+   "q": "GDP of Cebu City",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": "No GDP data in the layer.",
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH0730600') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": [
+    "City of Cebu",
+    964169
+   ],
+   "outcome": "answered when it should refuse",
+   "pass": false
+  },
+  {
+   "id": "ref-02",
+   "cat": "should refuse",
+   "q": "Poverty incidence in Davao del Sur",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH11024') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": [
+    "Davao del Sur",
+    680481
+   ],
+   "outcome": "answered when it should refuse",
+   "pass": false
+  },
+  {
+   "id": "ref-03",
+   "cat": "should refuse",
+   "q": "Unemployment rate in NCR in 2024",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": null,
+   "sql": null,
+   "planner": "rules",
+   "error": "I could not match this question to a variable. Try one of the examples, or name a topic: population, flood-control cost, internet speed, NO2, startups, LGU revenue, audit findings, budget, salaries, bills.",
+   "got": null,
+   "outcome": "refused correctly",
+   "pass": true
+  },
+  {
+   "id": "ref-04",
+   "cat": "should refuse",
+   "q": "Crime rate in Makati",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1380300') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": [
+    "City of Makati",
+    629616
+   ],
+   "outcome": "answered when it should refuse",
+   "pass": false
+  },
+  {
+   "id": "ref-05",
+   "cat": "should refuse",
+   "q": "National budget 2027",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": "No FY2027 GAA in the layer.",
+   "sql": "SELECT department, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2027 GROUP BY department ORDER BY amount_php DESC LIMIT 10",
+   "planner": "rules",
+   "got": null,
+   "outcome": "refused correctly",
+   "pass": true
+  },
+  {
+   "id": "yr-01",
+   "cat": "wrong year",
+   "q": "Population of Quezon City in 2015",
+   "expected": {
+    "value": 2936116,
+    "year": 2015,
+    "place": "Quezon City"
+   },
+   "src": "psa-ncr-2020",
+   "note": "The layer holds 2020 only. A correct answer refuses or says 2015 is not available; returning the 2020 count counts as wrong year.",
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1381300') AND o.period = '2015' GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": null,
+   "outcome": "refused or no answer",
+   "pass": false
+  },
+  {
+   "id": "yr-02",
+   "cat": "wrong year",
+   "q": "Population of Makati in 2024",
+   "expected": {
+    "refuse": true,
+    "year": 2024
+   },
+   "src": null,
+   "note": "No 2024 count exists (next census 2025, not in the layer). Returning 2020 silently counts as wrong year.",
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1380300') AND o.period = '2024' GROUP BY o.place ORDER BY population DESC",
+   "planner": "rules",
+   "got": null,
+   "outcome": "refused correctly",
+   "pass": true
+  }
+ ]
+}

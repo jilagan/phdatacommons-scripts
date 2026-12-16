@@ -1,0 +1,337 @@
+{
+ "summary": {
+  "cases": 24,
+  "exact": 19,
+  "same_group": 0,
+  "in_top3": 4,
+  "wrong": 1,
+  "by_confidence": {
+   "high": {
+    "n": 9,
+    "exact": 9
+   },
+   "medium": {
+    "n": 8,
+    "exact": 6
+   },
+   "low": {
+    "n": 7,
+    "exact": 4
+   }
+  }
+ },
+ "results": [
+  {
+   "text": "Fast-food restaurant chain serving fried chicken and burgers",
+   "gold": "5610",
+   "top": "5610",
+   "top_title": "Restaurants and mobile food service activities",
+   "confidence": "high",
+   "top3": [
+    "5610",
+    "5630",
+    "8222"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Mobile network operator providing prepaid cellular and mobile data",
+   "gold": "6120",
+   "top": "6120",
+   "top_title": "Wireless telecommunications activities",
+   "confidence": "medium",
+   "top3": [
+    "6120",
+    "6311",
+    "6110"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Fixed-line telephone and fiber broadband provider using wired lines",
+   "gold": "6110",
+   "top": "6120",
+   "top_title": "Wireless telecommunications activities",
+   "confidence": "medium",
+   "top3": [
+    "6120",
+    "6110",
+    "4220"
+   ],
+   "outcome": "in top 3"
+  },
+  {
+   "text": "Electric distribution utility serving Metro Manila households",
+   "gold": "3510",
+   "top": "3510",
+   "top_title": "Electric power generation, transmission and distribution",
+   "confidence": "low",
+   "top3": [
+    "3510",
+    "4220",
+    "4932"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Universal bank offering deposits and loans",
+   "gold": "6419",
+   "top": "6419",
+   "top_title": "Other monetary intermediation",
+   "confidence": "high",
+   "top3": [
+    "6419",
+    "6411",
+    "6492"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Voice call center providing customer support for overseas clients",
+   "gold": "8221",
+   "top": "8221",
+   "top_title": "Call centers activities (Voice)",
+   "confidence": "medium",
+   "top3": [
+    "8221",
+    "8222",
+    "8229"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Online marketplace selling goods to consumers over the internet",
+   "gold": "4791",
+   "top": "4791",
+   "top_title": "Retail sale via mail/telephone order houses or via internet",
+   "confidence": "high",
+   "top3": [
+    "4791",
+    "4789",
+    "4774"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Custom software development and computer programming for enterprises",
+   "gold": "6201",
+   "top": "5820",
+   "top_title": "Software publishing",
+   "confidence": "low",
+   "top3": [
+    "5820",
+    "6201",
+    "7230"
+   ],
+   "outcome": "in top 3"
+  },
+  {
+   "text": "Supermarket chain selling groceries",
+   "gold": "4711",
+   "top": "4711",
+   "top_title": "Retail sale in non-specialized stores with food, beverages or tobacco predominating",
+   "confidence": "high",
+   "top3": [
+    "4711",
+    "8222",
+    "4799"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Pharmacy chain selling medicines and toiletries",
+   "gold": "4772",
+   "top": "4772",
+   "top_title": "Retail sale of pharmaceutical and medical goods, cosmetic and toilet articles in specialized stores",
+   "confidence": "medium",
+   "top3": [
+    "4772",
+    "4719",
+    "4711"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Cloud hosting and data center services",
+   "gold": "6311",
+   "top": "6311",
+   "top_title": "Data processing, hosting and related activities",
+   "confidence": "medium",
+   "top3": [
+    "6311",
+    "6312",
+    "8222"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "IT consulting and computer facilities management",
+   "gold": "6202",
+   "top": "6202",
+   "top_title": "Computer consultancy and computer facilities management activities",
+   "confidence": "low",
+   "top3": [
+    "6202",
+    "6209",
+    "7230"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Private university offering college degrees",
+   "gold": "8540",
+   "top": "8540",
+   "top_title": "Higher education",
+   "confidence": "high",
+   "top3": [
+    "8540",
+    "8559",
+    "8560"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Manufacture of instant noodles",
+   "gold": "1074",
+   "top": "1074",
+   "top_title": "Manufacture of macaroni, noodles, couscous and similar farinaceous products",
+   "confidence": "high",
+   "top3": [
+    "1074",
+    "1109",
+    "1529"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Real estate developer building and selling subdivisions and mass housing",
+   "gold": "6812",
+   "top": "6812",
+   "top_title": "Real estate buying, developing, subdividing and selling, of residential including mass housing",
+   "confidence": "low",
+   "top3": [
+    "6812",
+    "6820",
+    "6811"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Advertising agency creating campaigns for brands",
+   "gold": "7310",
+   "top": "7310",
+   "top_title": "Advertising",
+   "confidence": "high",
+   "top3": [
+    "7310",
+    "3299",
+    "7810"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Law firm providing legal services",
+   "gold": "6910",
+   "top": "6910",
+   "top_title": "Legal activities",
+   "confidence": "medium",
+   "top3": [
+    "6910",
+    "8222",
+    "8423"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Accounting and auditing firm",
+   "gold": "6920",
+   "top": "6920",
+   "top_title": "Accounting, bookkeeping and auditing activities; tax consultancy",
+   "confidence": "high",
+   "top3": [
+    "6920",
+    "7020",
+    "8222"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Courier and parcel delivery company",
+   "gold": "5320",
+   "top": "5320",
+   "top_title": "Courier activities",
+   "confidence": "high",
+   "top3": [
+    "5320",
+    "5310",
+    "6420"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Management consulting firm advising companies on strategy",
+   "gold": "7020",
+   "top": "7020",
+   "top_title": "Management consultancy activities",
+   "confidence": "low",
+   "top3": [
+    "7020",
+    "6202",
+    "7110"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Security agency providing guards",
+   "gold": "8010",
+   "top": "8010",
+   "top_title": "Private security activities",
+   "confidence": "medium",
+   "top3": [
+    "8010",
+    "8412",
+    "8430"
+   ],
+   "outcome": "exact class"
+  },
+  {
+   "text": "Mobile wallet and electronic payments app",
+   "gold": "6619",
+   "top": "5820",
+   "top_title": "Software publishing",
+   "confidence": "low",
+   "top3": [
+    "5820",
+    "6201",
+    "6209"
+   ],
+   "outcome": "wrong"
+  },
+  {
+   "text": "Back-office business process outsourcing for finance and accounting",
+   "gold": "8222",
+   "top": "6920",
+   "top_title": "Accounting, bookkeeping and auditing activities; tax consultancy",
+   "confidence": "medium",
+   "top3": [
+    "6920",
+    "8222",
+    "8229"
+   ],
+   "outcome": "in top 3"
+  },
+  {
+   "text": "Video game developer",
+   "gold": "5820",
+   "top": "6201",
+   "top_title": "Computer programming activities",
+   "confidence": "low",
+   "top3": [
+    "6201",
+    "5820",
+    "4741"
+   ],
+   "outcome": "in top 3"
+  }
+ ]
+}
