@@ -5,7 +5,7 @@ Run once, 19 Dec 2026, 13:11 Manila, rule-based planner from phdatacommons-site 
 
 - 16 of 18 pass. Lookup 5/6, aggregation 6/7, ranking 2/2, should-refuse 3/3.
 - h-pop-08 "Population of the Bangsamoro region": wrong place. Our miss. The planner does not recognise "Bangsamoro region" as a region name.
-- h-bud-05 "DepEd budget 2020": the layer gives PHP 554.2B, the news report gives PHP 692.6B (20% apart). Cause not resolved.
+- h-bud-05 "DepEd budget 2020": the layer gives PHP 554.2B, the item expected PHP 692.6B. Found later (19 Dec): an error in the item. PHP 692.6B is the education-sector total (DepEd 554.2 + SUCs 77.4 + CHED 47.9 + TESDA 13.2 in the FY2020 GAA rows), so the layer answered correctly. The score stays 16/18 because the protocol froze it.
 - Files: heldout_published.json (items and sources), heldout_result.json (per-item output).
 
 ## Dev set re-run on v18
