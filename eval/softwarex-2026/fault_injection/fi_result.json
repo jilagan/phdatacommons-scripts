@@ -1,0 +1,7287 @@
+{
+ "bases": [
+  {
+   "id": "flood-by-region",
+   "chart": "bar",
+   "rows": 10,
+   "answer": "Region III leads with ₱98.0B, 1.9 times National Capital Region.",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "gaa-growth",
+   "chart": "line",
+   "rows": 7,
+   "answer": "From 2020 to 2026, it rose from ₱4.10T to ₱6.79T (+66%).",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "fast-broadband",
+   "chart": "bar",
+   "rows": 10,
+   "answer": "City of Pasig leads with 225.7 Mbps, ahead of City of Taguig (217.4 Mbps).",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "bills-per-congress",
+   "chart": "bar",
+   "rows": 8,
+   "answer": "Congress 19 leads with 14,568, ahead of Congress 18 (13,377).",
+   "clean_fails": {
+    "content": [
+     "The answer says “19”, which doesn't match any value in the chart data."
+    ],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "audit-opinions",
+   "chart": "bar",
+   "rows": 5,
+   "answer": "Qualified leads with 1,364, 5.1 times Unmodified.",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "women-local-seats",
+   "chart": "bar",
+   "rows": 8,
+   "answer": "Aurora leads with 27.9%, ahead of South Cotabato (24.2%).",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "ncr-pm25",
+   "chart": "line",
+   "rows": 4,
+   "answer": "From 2023 to 2026, it rose from 13.7 µg/m³ to 14 µg/m³ (+2%).",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "top-salary-agencies",
+   "chart": "bar",
+   "rows": 10,
+   "answer": "Department of Foreign Affairs leads with ₱432.6M, ahead of National Labor Relations Commission (₱395.7M).",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  },
+  {
+   "id": "startup-cities",
+   "chart": "bar",
+   "rows": 10,
+   "answer": "City of Makati leads with 169, ahead of City of Taguig (147).",
+   "clean_fails": {
+    "content": [],
+    "render": [],
+    "source": []
+   },
+   "clean_warns": 0,
+   "checks": 8
+  }
+ ],
+ "skipped": [
+  {
+   "id": "women-local-seats-map",
+   "why": "chart map not in scope"
+  },
+  {
+   "id": "pogo-chinese-arrivals",
+   "why": "SQL does not run on SQLite: no such table: pogo_panel"
+  },
+  {
+   "id": "pogo-condo-vacancy",
+   "why": "SQL does not run on SQLite: no such table: pogo_panel"
+  },
+  {
+   "id": "pogo-condo-sales",
+   "why": "SQL does not run on SQLite: no such table: pogo_panel"
+  },
+  {
+   "id": "philsys-in-numbers",
+   "why": "chart tiles not in scope"
+  }
+ ],
+ "runs": [
+  {
+   "base": "flood-by-region",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region II."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region V."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region II."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region II."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region I."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region VII."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Capital Region."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Capital Region, Region V, Region IV-A, Region I, Region II, Region VII, Region IV-B, Region X, Region VI."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region X."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region VII."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region X."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Capital Region."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region II."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Region IV-B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Capital Region, Region V, Region IV-A, Region I, Region II, Region VII, Region IV-B, Region X, Region VI."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱102.9B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱102.9B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱102.9B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “2.3”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “2.3”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “2.3”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱117.6B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “2.3”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱98.1B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱98.1B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱98.1B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱98.1B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region IV-B: post ₱35.0B, source ₱35.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region IV-A: post ₱40.1B, source ₱40.1B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “₱98.0B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region IV-B: post ₱35.0B, source ₱35.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: National Capital Region: post ₱52.7B, source ₱52.7B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region IV-B: post ₱36.7B, source ₱35.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region X: post ₱28.4B, source ₱27.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region IV-A: post ₱42.1B, source ₱40.1B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region X: post ₱28.4B, source ₱27.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region II: post ₱38.2B, source ₱36.4B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region V: post ₱60.0B, source ₱50.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “₱98.0B”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region V: post ₱60.0B, source ₱50.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region V: post ₱60.0B, source ₱50.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Region IV-B: post ₱42.0B, source ₱35.0B."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Region V (renamed)."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Region X (renamed)."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Region IV-B (renamed)."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Region IV-B (renamed)."
+  },
+  {
+   "base": "flood-by-region",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Region VI (renamed)."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2021."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2021."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2022, 2023, 2024, 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2021, 2022, 2023, 2024, 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2021, 2022, 2023, 2024, 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2022."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2021."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2021, 2022, 2023, 2024, 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2024."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2021, 2022, 2023, 2024, 2025."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱7.13T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱7.13T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱7.13T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “69%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱4.30T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱4.92T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱8.15T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱4.92T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “79%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱8.15T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “67%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱4.11T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱4.11T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱6.80T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱6.80T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2021: post ₱4.51T, source ₱4.51T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2025: post ₱6.33T, source ₱6.33T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2023: post ₱5.27T, source ₱5.27T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “₱6.79T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “₱6.79T”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “₱6.79T”, “66%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2021: post ₱4.73T, source ₱4.51T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2023: post ₱5.53T, source ₱5.27T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “₱6.79T”, “66%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2024: post ₱6.06T, source ₱5.77T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2023: post ₱6.32T, source ₱5.27T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2022: post ₱6.03T, source ₱5.02T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2022: post ₱6.03T, source ₱5.02T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2024: post ₱6.92T, source ₱5.77T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2023: post ₱6.32T, source ₱5.27T."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2021 (renamed)."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2023 (renamed)."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2023 (renamed)."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2021 (renamed)."
+  },
+  {
+   "base": "gaa-growth",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2022 (renamed)."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Silang."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of San Pedro."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Silang."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Taguig."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Cainta."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Makati."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Pateros."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Makati."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of San Juan."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Cainta."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Marikina."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Makati."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Pateros."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of San Juan."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Makati."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “228.3”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “237.0”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “237.0”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “237.0”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “237.0”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “270.8”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “270.8”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “260.9”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “260.9”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “260.9”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “217.5”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “225.8”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “225.8”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “217.5”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “217.5”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of San Pedro: post 209.4 Mbps, source 209.2 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “225.7”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Cainta: post 209.6 Mbps, source 209.4 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Silang: post 211.5 Mbps, source 211.3 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “217.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “217.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “225.7”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Amadeo: post 223.0 Mbps, source 212.4 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of San Juan: post 226.2 Mbps, source 215.4 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Pateros: post 225.5 Mbps, source 214.8 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Makati: post 252.6 Mbps, source 210.5 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Cainta: post 251.3 Mbps, source 209.4 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Amadeo: post 254.9 Mbps, source 212.4 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Silang: post 253.6 Mbps, source 211.3 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of San Pedro: post 251.0 Mbps, source 209.2 Mbps."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: City of Marikina (renamed)."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Cainta (renamed)."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: City of Pasig (renamed)."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Amadeo (renamed)."
+  },
+  {
+   "base": "fast-broadband",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: City of Pasig (renamed)."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Unmodified."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Unmodified."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Unmodified."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Unmodified."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Unmodified, Not Audited."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 4 bars for 5 rows."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 4 bars for 5 rows."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 4 bars for 5 rows."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 4 bars for 5 rows."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 4 bars for 5 rows."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “6.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “6.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “6.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “6.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “6.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.2”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.2”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.2”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.2”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “5.2”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Adverse: post 4.0, source 4."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Not Audited: post 25.0, source 25."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Disclaimer: post 5.0, source 5."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Unmodified: post 267.3, source 267."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Qualified: post 1,365.4, source 1,364."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Disclaimer: post 5.3, source 5."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “5.1”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Adverse: post 4.8, source 4."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Adverse (renamed)."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Unmodified (renamed)."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Qualified (renamed)."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Disclaimer (renamed)."
+  },
+  {
+   "base": "audit-opinions",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Unmodified (renamed)."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Nueva Vizcaya."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Ilocos Norte."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: South Cotabato."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Kalinga."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Kalinga."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: South Cotabato, Kalinga, Ilocos Norte, Quirino, Ifugao, Nueva Vizcaya, Mountain Province."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Quirino."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: South Cotabato, Kalinga, Ilocos Norte, Quirino, Ifugao, Nueva Vizcaya, Mountain Province."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Mountain Province."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: South Cotabato."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Kalinga."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Mountain Province."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Mountain Province."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Ifugao."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Ilocos Norte."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 7 bars for 8 rows."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 7 bars for 8 rows."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 7 bars for 8 rows."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 7 bars for 8 rows."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 7 bars for 8 rows."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “29.3%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “29.3%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “29.3%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “25.4%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “29.3%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “33.5%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “29.0%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “33.5%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “29.0%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “33.5%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “24.3%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “28.0%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “24.3%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “28.0%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “28.0%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Ifugao: post 13.1%, source 13.1%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Quirino: post 19.5%, source 19.5%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Kalinga: post 22.1%, source 22.1%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Ilocos Norte: post 20.6%, source 20.6%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Nueva Vizcaya: post 12.7%, source 12.7%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Quirino: post 20.5%, source 19.5%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Quirino: post 20.5%, source 19.5%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Nueva Vizcaya: post 13.3%, source 12.7%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “24.2%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “24.2%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “27.9%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Ilocos Norte: post 24.7%, source 20.6%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Ifugao: post 15.7%, source 13.1%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Ilocos Norte: post 24.7%, source 20.6%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Mountain Province: post 8.9%, source 7.4%."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Ifugao (renamed)."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Quirino (renamed)."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: South Cotabato (renamed)."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Nueva Vizcaya (renamed)."
+  },
+  {
+   "base": "women-local-seats",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Kalinga (renamed)."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2023, 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R3",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Line points off scale: 2025."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “14.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “14.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “14.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “14.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “17”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “16.4”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “17”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “13.8”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “13.8”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2023: post 13.7 µg/m³, source 13.7 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2026: post 14.0 µg/m³, source 14 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2023: post 13.7 µg/m³, source 13.7 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2023: post 13.7 µg/m³, source 13.7 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2025: post 13.6 µg/m³, source 13.6 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2025: post 14.3 µg/m³, source 13.6 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “2%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2024: post 12.8 µg/m³, source 12.2 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2025: post 14.3 µg/m³, source 13.6 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2024: post 12.8 µg/m³, source 12.2 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “13.7”, “2%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “2%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “13.7”, “2%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: 2025: post 16.3 µg/m³, source 13.6 µg/m³."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “13.7”, “2%”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2024 (renamed)."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2024 (renamed)."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2026 (renamed)."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2024 (renamed)."
+  },
+  {
+   "base": "ncr-pm25",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: 2025 (renamed)."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Supreme Court of the Philippines."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Office of the Solicitor General."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Government Service Insurance System."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Labor Relations Commission."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Land Bank of the Philippines."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Labor Relations Commission."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Philippine Amusement and Gaming Corporation."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Labor Relations Commission, Bangko Sentral ng Pilipinas, Court of Appeals, Office of the Solicitor General, Land Bank of the Philippines, Office of the President, Philippine Amusement and Gaming Corporation, Supreme Court of the Philippines, Government Service Insurance System."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Philippine Amusement and Gaming Corporation."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Bangko Sentral ng Pilipinas."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Office of the President."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Court of Appeals."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Court of Appeals."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: National Labor Relations Commission, Bangko Sentral ng Pilipinas, Court of Appeals, Office of the Solicitor General, Land Bank of the Philippines, Office of the President, Philippine Amusement and Gaming Corporation, Supreme Court of the Philippines, Government Service Insurance System."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Government Service Insurance System."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱454.2M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱454.2M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱415.5M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱415.5M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱415.5M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱519.1M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱519.1M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱474.8M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱519.1M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱519.1M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱432.7M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱432.7M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱432.7M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱432.7M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “₱395.8M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Government Service Insurance System: post ₱161.4M, source ₱161.3M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Government Service Insurance System: post ₱161.4M, source ₱161.3M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Office of the President: post ₱192.2M, source ₱192.0M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Land Bank of the Philippines: post ₱199.8M, source ₱199.6M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Office of the President: post ₱192.2M, source ₱192.0M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Office of the President: post ₱201.6M, source ₱192.0M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Government Service Insurance System: post ₱169.3M, source ₱161.3M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Office of the Solicitor General: post ₱375.1M, source ₱357.2M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Land Bank of the Philippines: post ₱209.6M, source ₱199.6M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Supreme Court of the Philippines: post ₱198.0M, source ₱188.5M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Court of Appeals: post ₱454.8M, source ₱379.0M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Philippine Amusement and Gaming Corporation: post ₱229.3M, source ₱191.1M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Bangko Sentral ng Pilipinas: post ₱469.4M, source ₱391.2M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Office of the Solicitor General: post ₱428.7M, source ₱357.2M."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “₱395.7M”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Office of the Solicitor General (renamed)."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Supreme Court of the Philippines (renamed)."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Office of the Solicitor General (renamed)."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Department of Foreign Affairs (renamed)."
+  },
+  {
+   "base": "top-salary-agencies",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Philippine Amusement and Gaming Corporation (renamed)."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R1",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Manila."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 1,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 2,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Pasig."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.01,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Manila."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Taguig."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Pasig."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Pasig."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Cebu."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: Quezon City."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Manila."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Cebu."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Pasig."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Mandaluyong."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R2",
+   "layer": "render",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Bar length is off for: City of Mandaluyong."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R4",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "1 drawn value label(s) differ from the data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "R5",
+   "layer": "render",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": true,
+    "source": false
+   },
+   "first_fail": "Drew 9 bars for 10 rows."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “154”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “154”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “154”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “154”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “154”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 0,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 1,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 2,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 3,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C1",
+   "layer": "content",
+   "size": 0.2,
+   "rep": 4,
+   "detected": false,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": false
+   },
+   "first_fail": null
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “148”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “148”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “148”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “148”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "C2",
+   "layer": "content",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": false
+   },
+   "first_fail": "The answer says “148”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Makati: post 169.2, source 169."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Pasay City: post 8.0, source 8."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Cebu: post 16.0, source 16."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Manila: post 25.0, source 25."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.001,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Angeles: post 8.0, source 8."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": true,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "The answer says “147”, which doesn't match any value in the chart data."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Makati: post 177.5, source 169."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Manila: post 26.3, source 25."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Makati: post 177.5, source 169."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.05,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Cebu: post 16.8, source 16."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Angeles: post 9.6, source 8."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: Pasay City: post 9.6, source 8."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Mandaluyong: post 31.2, source 26."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Cebu: post 19.2, source 16."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S1",
+   "layer": "source",
+   "size": 0.2,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Differs from the source now: City of Muntinlupa: post 22.8, source 19."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 0,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: City of Angeles (renamed)."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 1,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: City of Muntinlupa (renamed)."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 2,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: Pasay City (renamed)."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 3,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: City of Manila (renamed)."
+  },
+  {
+   "base": "startup-cities",
+   "fault": "S2",
+   "layer": "source",
+   "size": null,
+   "rep": 4,
+   "detected": true,
+   "by_layer": {
+    "content": false,
+    "render": false,
+    "source": true
+   },
+   "first_fail": "Not in today's query result: City of Manila (renamed)."
+  }
+ ]
+}

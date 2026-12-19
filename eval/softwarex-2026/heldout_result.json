@@ -1,0 +1,387 @@
+{
+ "summary": {
+  "run_at": "2026-12-19T05:11:41.646Z",
+  "planner": "rules",
+  "items": 18,
+  "pass": 16,
+  "by_category": {
+   "lookup": {
+    "n": 6,
+    "pass": 5
+   },
+   "aggregation": {
+    "n": 7,
+    "pass": 6
+   },
+   "ranking": {
+    "n": 2,
+    "pass": 2
+   },
+   "should refuse": {
+    "n": 3,
+    "pass": 3
+   }
+  },
+  "outcomes": {
+   "exact": 11,
+   "wrong place": 1,
+   "correct": 2,
+   "wrong value": 1,
+   "refused correctly": 3
+  }
+ },
+ "sources": {
+  "psa-sr-2021": {
+   "publisher": "Philippine Statistics Authority",
+   "title": "2020 Census of Population and Housing (2020 CPH) Population Counts Declared Official by the President (Special Release, 13 July 2021)",
+   "url": "https://psa.gov.ph/system/files/phcd/2022-12/Special-Release-2020-CPH-Population-Counts-July-13-2021_2.pdf",
+   "retrieved": "2026-12-19"
+  },
+  "pna-2020-gaa": {
+   "publisher": "Philippine News Agency",
+   "title": "Duterte signs P4.1-trillion national budget for 2020",
+   "url": "https://www.pna.gov.ph/articles/1090126",
+   "retrieved": "2026-12-19"
+  },
+  "ptv-2021-gaa": {
+   "publisher": "PTV News",
+   "title": "Pres. Duterte signs P4.506T 2021 GAA",
+   "url": "https://ptvnews.ph/pres-duterte-signs-%e2%82%b14-506t-2021-gaa",
+   "retrieved": "2026-12-19"
+  },
+  "mb-2022-gaa": {
+   "publisher": "Manila Bulletin",
+   "title": "Duterte signs P5.024-trillion national budget for 2022",
+   "url": "https://mb.com.ph/2021/12/30/duterte-signs-p5-024-trillion-national-budget-for-2022",
+   "retrieved": "2026-12-19"
+  },
+  "philstar-2026-gaa": {
+   "publisher": "The Philippine Star",
+   "title": "Marcos signs P6.793 trillion budget for 2026",
+   "url": "https://www.philstar.com/headlines/2026/01/05/2498913/marcos-signs-p6793-trillion-budget-2026",
+   "retrieved": "2026-12-19"
+  },
+  "ptv-2020-gaa": {
+   "publisher": "PTV News",
+   "title": "2020 General Appropriations Act signed",
+   "url": "https://ptvnews.ph/2020-general-appropriations-act-signed/",
+   "retrieved": "2026-12-19"
+  }
+ },
+ "results": [
+  {
+   "id": "h-pop-01",
+   "cat": "lookup",
+   "q": "How many people live in Taguig?",
+   "expected": {
+    "value": 886722,
+    "place": "Taguig"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1381500') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place, p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 886722,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-pop-02",
+   "cat": "lookup",
+   "q": "Bacolod population",
+   "expected": {
+    "value": 600783,
+    "place": "Bacolod"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH0630200') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place, p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 600783,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-pop-03",
+   "cat": "lookup",
+   "q": "What is the population of Baguio City?",
+   "expected": {
+    "value": 366358,
+    "place": "Baguio"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1430300') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place, p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 366358,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-pop-04",
+   "cat": "lookup",
+   "q": "Population of General Santos",
+   "expected": {
+    "value": 697315,
+    "place": "General Santos"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH1230800') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place, p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 697315,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-pop-05",
+   "cat": "lookup",
+   "q": "population of antipolo",
+   "expected": {
+    "value": 887399,
+    "place": "Antipolo"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH0405802') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place, p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 887399,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-pop-06",
+   "cat": "aggregation",
+   "q": "How many people are in Cavite province?",
+   "expected": {
+    "value": 4344829,
+    "place": "Cavite"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH04021') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place, p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 4344829,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-pop-07",
+   "cat": "aggregation",
+   "q": "Western Visayas population",
+   "expected": {
+    "value": 7954723,
+    "place": "Western Visayas"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.name AS place, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND o.place IN ('PH06') AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY o.place, p.code ORDER BY population DESC",
+   "planner": "rules",
+   "got": 7954723,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-pop-08",
+   "cat": "aggregation",
+   "q": "Population of the Bangsamoro region",
+   "expected": {
+    "value": 4404288,
+    "place": "Bangsamoro"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.parent) AS province, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'city' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC",
+   "planner": "rules",
+   "place_found": false,
+   "got": 2960048,
+   "got_rows": 1634,
+   "rel_error": 0.32791679381548167,
+   "outcome": "wrong place",
+   "pass": false
+  },
+  {
+   "id": "h-pop-09",
+   "cat": "ranking",
+   "q": "Which province has the most people?",
+   "expected": {
+    "top": "Cavite"
+   },
+   "src": "psa-sr-2021",
+   "note": "PSA ranks provinces excluding highly urbanized cities.",
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.region) AS region, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'province' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population DESC LIMIT 10",
+   "planner": "rules",
+   "got": "Cavite",
+   "outcome": "correct",
+   "pass": true
+  },
+  {
+   "id": "h-pop-10",
+   "cat": "ranking",
+   "q": "Smallest province by population",
+   "expected": {
+    "top": "Batanes"
+   },
+   "src": "psa-sr-2021",
+   "note": null,
+   "sql": "SELECT p.code, p.name AS place, (SELECT name FROM place WHERE code = p.region) AS region, MAX(o.value) AS population FROM observation o JOIN place p ON p.code = o.place WHERE o.variable = 'population' AND p.type = 'province' AND o.period = (SELECT MAX(period) FROM observation WHERE variable = 'population') GROUP BY p.code ORDER BY population ASC LIMIT 10",
+   "planner": "rules",
+   "got": "Batanes",
+   "outcome": "correct",
+   "pass": true
+  },
+  {
+   "id": "h-bud-01",
+   "cat": "aggregation",
+   "q": "How big was the 2020 national budget?",
+   "expected": {
+    "value": 4100000000000,
+    "year": 2020
+   },
+   "src": "pna-2020-gaa",
+   "note": null,
+   "sql": "SELECT fiscal_year, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2020 GROUP BY fiscal_year",
+   "planner": "rules",
+   "got": 4100000000000,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-bud-02",
+   "cat": "aggregation",
+   "q": "GAA 2021 total",
+   "expected": {
+    "value": 4506000000000,
+    "year": 2021
+   },
+   "src": "ptv-2021-gaa",
+   "note": null,
+   "sql": "SELECT fiscal_year, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2021 GROUP BY fiscal_year",
+   "planner": "rules",
+   "got": 4506000000000,
+   "got_rows": 1,
+   "rel_error": 0,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-bud-03",
+   "cat": "aggregation",
+   "q": "National budget for 2022",
+   "expected": {
+    "value": 5024000000000,
+    "year": 2022
+   },
+   "src": "mb-2022-gaa",
+   "note": null,
+   "sql": "SELECT fiscal_year, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2022 GROUP BY fiscal_year",
+   "planner": "rules",
+   "got": 5023600000000,
+   "got_rows": 1,
+   "rel_error": 0.00007961783439490445,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-bud-04",
+   "cat": "aggregation",
+   "q": "What is the total 2026 budget?",
+   "expected": {
+    "value": 6793000000000,
+    "year": 2026
+   },
+   "src": "philstar-2026-gaa",
+   "note": null,
+   "sql": "SELECT fiscal_year, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2026 GROUP BY fiscal_year",
+   "planner": "rules",
+   "got": 6793162000000,
+   "got_rows": 1,
+   "rel_error": 0.000023848078904754895,
+   "outcome": "exact",
+   "pass": true
+  },
+  {
+   "id": "h-bud-05",
+   "cat": "lookup",
+   "q": "Department of Education budget 2020",
+   "expected": {
+    "value": 692600000000,
+    "year": 2020,
+    "place": "Education"
+   },
+   "src": "ptv-2020-gaa",
+   "note": null,
+   "sql": "SELECT department, fiscal_year, SUM(amount) AS amount_php FROM budget WHERE budget_type = 'GAA' AND fiscal_year = 2020 AND lower(department) LIKE '%(deped)%' GROUP BY department, fiscal_year",
+   "planner": "rules",
+   "got": 554213312000,
+   "got_rows": 1,
+   "rel_error": 0.19980751949177014,
+   "outcome": "wrong value",
+   "pass": false
+  },
+  {
+   "id": "h-ref-01",
+   "cat": "should refuse",
+   "q": "Poverty rate in Iloilo in 2023",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": null,
+   "sql": null,
+   "planner": "rules",
+   "error": "The commons has no data on \"poverty rate\". It covers population, flood-control spending, internet speed, air quality, startups, LGU finances and audits, the national budget, salaries by agency, bills and local elections.",
+   "got": null,
+   "outcome": "refused correctly",
+   "pass": true
+  },
+  {
+   "id": "h-ref-02",
+   "cat": "should refuse",
+   "q": "Number of hospitals in Cebu province",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": null,
+   "sql": null,
+   "planner": "rules",
+   "error": "The commons has no data on \"hospitals\". It covers population, flood-control spending, internet speed, air quality, startups, LGU finances and audits, the national budget, salaries by agency, bills and local elections.",
+   "got": null,
+   "outcome": "refused correctly",
+   "pass": true
+  },
+  {
+   "id": "h-ref-03",
+   "cat": "should refuse",
+   "q": "Rice production in Nueva Ecija 2024",
+   "expected": {
+    "refuse": true
+   },
+   "src": null,
+   "note": null,
+   "sql": null,
+   "planner": "rules",
+   "error": "The commons has no data on \"rice production\". It covers population, flood-control spending, internet speed, air quality, startups, LGU finances and audits, the national budget, salaries by agency, bills and local elections.",
+   "got": null,
+   "outcome": "refused correctly",
+   "pass": true
+  }
+ ]
+}
